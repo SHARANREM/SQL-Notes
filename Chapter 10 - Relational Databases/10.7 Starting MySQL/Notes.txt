@@ -1,0 +1,90 @@
+================================================================================
+CHAPTER 10: RELATIONAL DATABASES
+TOPIC 10.7: STARTING AND CONNECTING TO MYSQL
+================================================================================
+
+1. WAYS TO ACCESS AND START MYSQL
+--------------------------------------------------------------------------------
+Students and developers can interact with MySQL through various interfaces:
+
+1. MySQL Command Line Client (CLI):
+   - The standard text-based terminal utility bundled with MySQL installation.
+   - Ideal for learning raw SQL syntax, lightweight scripting, and server admin.
+
+2. Graphical User Interface (GUI) Tools:
+   - MySQL Workbench: Official visual database design, modeling, and query tool.
+   - phpMyAdmin: Web-based MySQL manager commonly bundled with XAMPP/WAMP.
+   - DBeaver / TablePlus: Universal database IDEs.
+
+
+2. STARTING AND CONNECTING VIA COMMAND LINE
+--------------------------------------------------------------------------------
+Step 1: Start the MySQL Server Service
+- On Windows: Open Services (`services.msc`) -> Start `MySQL80` service.
+- In XAMPP: Open XAMPP Control Panel -> Click "Start" next to MySQL.
+- On Linux/macOS: Run `sudo systemctl start mysql`
+
+Step 2: Launch the Command Line Client
+Open your terminal or "MySQL Command Line Client" and execute:
+
+mysql -u root -p
+
+Explanation of flags:
+- `-u root` : Connects as the default administrative user "root".
+- `-p`      : Prompts you to enter the password securely.
+
+Step 3: Enter Password
+When prompted:
+Enter password: *********
+
+Step 4: The MySQL Welcome Prompt
+Upon successful connection, the prompt changes to:
+mysql>
+
+
+3. BASIC VERIFICATION COMMANDS
+--------------------------------------------------------------------------------
+Once connected to the `mysql>` prompt, try these standard commands:
+
+1. Check Server Version and Status:
+   STATUS;
+
+2. List Existing Databases:
+   SHOW DATABASES;
+
+3. Select a Database to Work In:
+   USE database_name;
+
+4. Exit or Disconnect:
+   QUIT;   (or EXIT;)
+
+
+4. WHAT HAPPENS BEHIND THE SCENES WHEN YOU CONNECT?
+--------------------------------------------------------------------------------
++-------------------+---------------------------------------------------------+
+| Stage             | Action Performed                                        |
++-------------------+---------------------------------------------------------+
+| Handshake         | Client opens TCP socket to server on port 3306.         |
+| Authentication    | Server verifies username and hashed password against    |
+|                   | internal `mysql.user` grant tables.                     |
+| Session Creation  | Server allocates dedicated thread and memory buffer.    |
+| Ready State       | Server displays `mysql>` prompt awaiting SQL commands.  |
++-------------------+---------------------------------------------------------+
+
+
+5. COMMON BEGINNER PITFALLS
+--------------------------------------------------------------------------------
+- Forgetting the Semicolon (;):
+  Every SQL statement in MySQL CLI must end with a semicolon (`;`). If you press 
+  Enter without `;`, MySQL displays `->` waiting for you to complete the statement.
+- Case Sensitivity:
+  SQL keywords are case-insensitive (`SELECT` = `select`), but table names on 
+  Linux systems may be case-sensitive depending on OS configuration.
+
+
+6. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- MySQL server runs as a background service listening on port 3306.
+- `mysql -u root -p` is the standard command to connect via CLI.
+- Statements in MySQL CLI terminate with a semicolon (`;`).
+- `SHOW DATABASES;` lists databases; `USE db_name;` selects a database.

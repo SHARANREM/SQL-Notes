@@ -1,0 +1,95 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.5.11: HANDLING NULLS IN EXPRESSIONS AND FUNCTIONS
+================================================================================
+
+1. WHAT IS IT?
+--------------------------------------------------------------------------------
+Handling NULLs refers to managing missing or unassigned values in arithmetic 
+calculations and expressions so that they do not inadvertently result in NULL 
+or distort final calculations.
+
+Key MySQL Functions for Handling NULL:
+- `IFNULL(expr1, expr2)`: If `expr1` is NULL, returns `expr2`; otherwise returns `expr1`.
+- `COALESCE(v1, v2, ...)`: Returns the first non-NULL value in the argument list.
+
+
+2. WHY DO WE USE IT?
+--------------------------------------------------------------------------------
+In standard arithmetic:
+`NULL + 5` = `NULL`
+`NULL * 10` = `NULL`
+
+If a student's marks are missing (NULL), and we calculate `marks + 5`, the student 
+gets `NULL` instead of a default minimum. Using `IFNULL(marks, 0) + 5` converts 
+NULL to `0` first, yielding `5`.
+
+
+3. SYNTAX
+--------------------------------------------------------------------------------
+-- IFNULL Syntax:
+SELECT IFNULL(column_name, default_replacement_value)
+FROM table_name;
+
+-- COALESCE Syntax:
+SELECT COALESCE(col1, col2, fallback_value)
+FROM table_name;
+
+
+4. STUDENTS DATABASE EXAMPLE
+--------------------------------------------------------------------------------
+Scenario: Display all students with their department. If the department is not 
+assigned (NULL), display 'Not Assigned'. If marks are NULL, treat them as 0.
+
+Query:
+SELECT 
+    name, 
+    IFNULL(department, 'Not Assigned') AS Department_Status,
+    IFNULL(marks, 0) AS Safe_Marks,
+    IFNULL(marks, 0) + 5 AS Grace_Marks
+FROM students;
+
+
+5. EXPLAINING THE EXAMPLE LINE-BY-LINE
+--------------------------------------------------------------------------------
+- `IFNULL(department, 'Not Assigned') AS Department_Status`
+  Checks `department`. If NULL (like Meera), replaces it with `'Not Assigned'`.
+- `IFNULL(marks, 0) AS Safe_Marks`
+  Checks `marks`. If NULL, substitutes `0`.
+- `IFNULL(marks, 0) + 5 AS Grace_Marks`
+  Converts NULL to 0 before adding 5, yielding 5 instead of NULL.
+
+
+6. EXPECTED RESULT
+--------------------------------------------------------------------------------
++---------+-------------------+------------+-------------+
+| name    | Department_Status | Safe_Marks | Grace_Marks |
++---------+-------------------+------------+-------------+
+| Arun    | CS                |         85 |          90 |
+| Priya   | DS                |         92 |          97 |
+| Rahul   | CS                |         76 |          81 |
+| Divya   | IT                |         88 |          93 |
+| Karthik | DS                |         67 |          72 |
+| Sneha   | IT                |         95 |         100 |
+| Vikram  | CS                |         58 |          63 |
+| Ananya  | DS                |         82 |          87 |
+| Rajesh  | IT                |         70 |          75 |
+| Meera   | Not Assigned      |          0 |           5 |
++---------+-------------------+------------+-------------+
+
+Compare Meera:
+- Without IFNULL: `marks + 5` was `NULL`
+- With IFNULL: `IFNULL(marks, 0) + 5` becomes `5`
+
+
+7. REAL-LIFE USAGE
+--------------------------------------------------------------------------------
+In payroll: `basic_pay + IFNULL(commission, 0) AS total_payout`. If commission 
+is NULL, the employee still receives their basic pay instead of NULL!
+
+
+8. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- `NULL + number` always evaluates to `NULL`.
+- `IFNULL(column, value)` replaces NULL with a safe alternative.
+- `COALESCE(...)` can check multiple fallback columns in order.

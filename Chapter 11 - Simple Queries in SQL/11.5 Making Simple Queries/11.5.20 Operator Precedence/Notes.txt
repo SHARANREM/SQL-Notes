@@ -1,0 +1,82 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.5.20: OPERATOR PRECEDENCE IN SQL
+================================================================================
+
+1. WHAT IS OPERATOR PRECEDENCE?
+--------------------------------------------------------------------------------
+Operator Precedence defines the exact order in which MySQL evaluates different 
+operators when multiple operators appear in a single expression or `WHERE` clause.
+
+
+2. ORDER OF PRECEDENCE TABLE (HIGHEST TO LOWEST)
+--------------------------------------------------------------------------------
++------------+---------------------------------------+-------------------------+
+| Priority   | Operator Type                         | Symbols / Keywords      |
++------------+---------------------------------------+-------------------------+
+| 1 (Highest)| Parentheses (Grouping)                | `( )`                   |
+| 2          | Unary Operators                       | `+`, `-`, `~`           |
+| 3          | Multiplication, Division, Modulo      | `*`, `/`, `%`, `MOD`    |
+| 4          | Addition, Subtraction                 | `+`, `-`                |
+| 5          | Comparison / Relational Operators     | `=`, `<`, `>`, `<=`,    |
+|            |                                       | `>=`, `<>`, `!=`, `LIKE`|
+|            |                                       | `IN`, `BETWEEN`, `IS`   |
+| 6          | Logical NOT                           | `NOT`, `!`              |
+| 7          | Logical AND                           | `AND`, `&&`             |
+| 8 (Lowest) | Logical OR                            | `OR`, `||`              |
++------------+---------------------------------------+-------------------------+
+
+
+3. THE CRITICAL "AND VS. OR" PRECEDENCE PITFALL
+--------------------------------------------------------------------------------
+In SQL, `AND` has higher precedence than `OR`. This is a very common exam and 
+interview topic.
+
+Consider Query A (Without Parentheses):
+SELECT name, department, marks
+FROM students
+WHERE department = 'CS' OR department = 'IT' AND marks > 80;
+
+How MySQL evaluates Query A:
+Because `AND` has higher priority, it evaluates `(department = 'IT' AND marks > 80)` first.
+So the query returns:
+1. ALL CS students (regardless of marks!)
+2. PLUS only IT students with marks > 80.
+
+Expected Result for Query A:
++--------+------------+-------+
+| name   | department | marks |
++--------+------------+-------+
+| Arun   | CS         |    85 |
+| Rahul  | CS         |    76 |  <-- Included because dept='CS' even though marks < 80!
+| Vikram | CS         |    58 |  <-- Included because dept='CS' even though marks < 80!
+| Divya  | IT         |    88 |
+| Sneha  | IT         |    95 |
++--------+------------+-------+
+
+--------------------------------------------------------------------------------
+
+Consider Query B (With Parentheses):
+SELECT name, department, marks
+FROM students
+WHERE (department = 'CS' OR department = 'IT') AND marks > 80;
+
+How MySQL evaluates Query B:
+Parentheses force the `OR` condition to evaluate first, requiring any student 
+from CS OR IT to ALSO have marks > 80.
+
+Expected Result for Query B:
++-------+------------+-------+
+| name  | department | marks |
++-------+------------+-------+
+| Arun  | CS         |    85 |
+| Divya | IT         |    88 |
+| Sneha | IT         |    95 |
++-------+------------+-------+
+
+
+4. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- Arithmetic precedence: `*` and `/` before `+` and `-`.
+- Logical precedence: `NOT` -> `AND` -> `OR`.
+- Always use parentheses `()` to make complex boolean logic unambiguous and explicit.

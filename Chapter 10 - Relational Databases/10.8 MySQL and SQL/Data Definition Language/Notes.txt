@@ -1,0 +1,142 @@
+================================================================================
+CHAPTER 10: RELATIONAL DATABASES
+TOPIC 10.8.2: DATA DEFINITION LANGUAGE (DDL)
+================================================================================
+
+1. WHAT IS DDL (DATA DEFINITION LANGUAGE)?
+--------------------------------------------------------------------------------
+DDL consists of SQL commands used to define, alter, and manage the structure 
+(schema) of database objects such as databases, tables, columns, indexes, and 
+constraints.
+
+Key Feature of DDL:
+- DDL statements modify the database schema directly.
+- In MySQL, DDL statements are automatically committed (auto-commit). Once 
+  executed, they cannot be undone using `ROLLBACK`.
+
+
+2. CORE DDL COMMANDS SUMMARY
+--------------------------------------------------------------------------------
++-----------+------------------------------------------------------------------+
+| Command   | Primary Purpose                                                  |
++-----------+------------------------------------------------------------------+
+| CREATE    | Creates a new database, table, view, or index.                   |
+| ALTER     | Modifies the structure of an existing table (add/modify/drop col)|
+| DROP      | Permanently deletes an entire table or database and its structure|
+| TRUNCATE  | Deletes all rows from a table while preserving table structure.  |
+| RENAME    | Renames an existing table.                                       |
++-----------+------------------------------------------------------------------+
+
+
+3. DETAILED EXPLANATION OF DDL COMMANDS (WITH STUDENTS DATABASE)
+--------------------------------------------------------------------------------
+
+A. CREATE COMMAND
+-----------------
+Purpose: Creates a new table or database schema.
+
+Syntax:
+CREATE DATABASE database_name;
+
+CREATE TABLE table_name (
+    column1 datatype [constraints],
+    column2 datatype [constraints],
+    ...
+);
+
+Example:
+CREATE DATABASE students_db;
+USE students_db;
+
+CREATE TABLE students (
+    student_id INT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    age INT,
+    department VARCHAR(30),
+    marks INT,
+    city VARCHAR(50)
+);
+
+What happens: MySQL builds a new table structure in memory and disk ready to 
+accept records.
+
+
+B. ALTER COMMAND
+----------------
+Purpose: Modifies an existing table structure without deleting the table.
+
+1. Adding a new column:
+   Syntax:
+   ALTER TABLE table_name ADD column_name datatype;
+
+   Example:
+   ALTER TABLE students ADD email VARCHAR(100);
+
+2. Modifying a column data type or size:
+   Syntax:
+   ALTER TABLE table_name MODIFY column_name new_datatype;
+
+   Example:
+   ALTER TABLE students MODIFY name VARCHAR(80);
+
+3. Dropping a column:
+   Syntax:
+   ALTER TABLE table_name DROP COLUMN column_name;
+
+   Example:
+   ALTER TABLE students DROP COLUMN email;
+
+
+C. DROP COMMAND
+---------------
+Purpose: Completely removes an entire table (both its structure and all data) 
+or a database from MySQL.
+
+Syntax:
+DROP TABLE table_name;
+DROP DATABASE database_name;
+
+Example:
+DROP TABLE students;
+
+What happens: The table definition, all data rows, and associated indexes are 
+permanently wiped from storage.
+
+
+D. TRUNCATE COMMAND
+-------------------
+Purpose: Quickly deletes ALL records from a table, resetting the table to an 
+empty state while keeping the column structure intact.
+
+Syntax:
+TRUNCATE TABLE table_name;
+
+Example:
+TRUNCATE TABLE students;
+
+What happens: All rows are cleared instantly. The table schema remains, ready 
+for new inserts.
+
+
+4. DROP VS. TRUNCATE VS. DELETE COMPARISON
+--------------------------------------------------------------------------------
++-------------------+--------------------+--------------------+----------------+
+| Feature           | DROP (DDL)         | TRUNCATE (DDL)     | DELETE (DML)   |
++-------------------+--------------------+--------------------+----------------+
+| Type of Command   | DDL                | DDL                | DML            |
+| What is deleted?  | Table structure    | All data rows      | Specified rows |
+|                   | AND all data rows  |                    | or all rows    |
+| Table structure?  | Destroyed          | Preserved (empty)  | Preserved      |
+| WHERE clause?     | No                 | No                 | Yes            |
+| Speed             | Fast               | Very Fast          | Slower         |
+| Rollback capability| Cannot rollback   | Cannot rollback    | Can rollback   |
++-------------------+--------------------+--------------------+----------------+
+
+
+5. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- DDL commands manage structure (schema), not row data.
+- DDL statements in MySQL are auto-committed.
+- `CREATE` builds objects; `ALTER` changes structure; `DROP` destroys objects; 
+  `TRUNCATE` clears all rows while keeping structure.
+- Always be careful with `DROP` and `TRUNCATE` as they cannot be undone.

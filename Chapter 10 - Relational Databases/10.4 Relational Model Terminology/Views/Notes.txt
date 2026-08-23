@@ -1,0 +1,95 @@
+================================================================================
+CHAPTER 10: RELATIONAL DATABASES
+TOPIC 10.4.1: VIEWS IN RELATIONAL DATABASES
+================================================================================
+
+1. WHAT IS A VIEW?
+--------------------------------------------------------------------------------
+A View is a virtual table whose contents are defined by an underlying SQL query.
+- A view does not store data physically on the disk.
+- Instead, it dynamically queries the base table(s) whenever the view is accessed.
+- To the end user or application, a view looks, behaves, and is queried exactly 
+  like a real physical table.
+
+
+2. WHY DO WE USE VIEWS?
+--------------------------------------------------------------------------------
+1. Security & Data Privacy:
+   You can hide sensitive columns from unauthorized users.
+   Example: Allow teachers to view student names and marks, but hide phone 
+   numbers and parent fee payment records.
+2. Query Simplification:
+   Complex multi-table queries with filters can be wrapped into a view, allowing 
+   users to query with simple `SELECT * FROM view_name`.
+3. Consistency:
+   If a business formula or filter changes, updating the view definition updates 
+   it for all consumers without changing base table schemas.
+4. Logical Data Independence:
+   If base table structures change slightly, views can maintain the original 
+   format for legacy applications.
+
+
+3. PHYSICAL TABLE VS. VIEW COMPARISON
+--------------------------------------------------------------------------------
++-------------------+----------------------------+-----------------------------+
+| Characteristic    | Base Table (Physical)      | View (Virtual Table)        |
++-------------------+----------------------------+-----------------------------+
+| Data Storage      | Stored physically on disk  | No data stored; stores query|
+| Memory Footprint  | Consumes disk storage      | Minimal (stores definition) |
+| Performance       | Direct data retrieval      | Executes query dynamically  |
+| Update Effect     | Direct change to data      | Updates underlying base tab |
+| Security          | Table-level permission     | Restricts specific cols/rows|
++-------------------+----------------------------+-----------------------------+
+
+
+4. SYNTAX AND EXAMPLE
+--------------------------------------------------------------------------------
+Syntax to Create a View:
+------------------------
+CREATE VIEW view_name AS
+SELECT column1, column2, ...
+FROM table_name
+WHERE condition;
+
+Example Using Students Database:
+--------------------------------
+Suppose we want a view that only displays Computer Science students and hides 
+their city/address for privacy:
+
+CREATE VIEW cs_students AS
+SELECT student_id, name, marks
+FROM students
+WHERE department = 'CS';
+
+How to Query the View:
+----------------------
+SELECT * FROM cs_students;
+
+Expected Output:
++------------+-------+-------+
+| student_id | name  | marks |
++------------+-------+-------+
+| 101        | Arun  | 85    |
+| 103        | Rahul | 76    |
++------------+-------+-------+
+
+Syntax to Drop a View:
+----------------------
+DROP VIEW cs_students;
+
+
+5. REAL-LIFE USE CASES
+--------------------------------------------------------------------------------
+- Banking: An ATM application queries a `customer_atm_view` containing only 
+  account number, card status, and balance, completely hiding loan history and 
+  KYC documents.
+- College Portal: Students log in and access `my_grades_view` showing only their 
+  own semester results.
+
+
+6. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- A View is a virtual table based on the result set of an SQL query.
+- It does not contain data of its own; it derives data from base tables.
+- Views enhance database security by restricting access to sensitive columns/rows.
+- Views simplify complex queries for end users.

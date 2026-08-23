@@ -1,0 +1,72 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.5.3: SELECTING ALL COLUMNS (SELECT *)
+================================================================================
+
+1. WHAT IS IT?
+--------------------------------------------------------------------------------
+The asterisk wildcard symbol (`*`) in a `SELECT` statement instructs MySQL to 
+retrieve every column present in the table in the order defined in the table's 
+schema.
+
+
+2. WHY DO WE USE IT?
+--------------------------------------------------------------------------------
+- Quick inspection during development and debugging.
+- Allows developers to see full table data and structure with minimal typing.
+- Useful when an application genuinely requires the complete record.
+
+
+3. SYNTAX
+--------------------------------------------------------------------------------
+SELECT *
+FROM table_name;
+
+
+4. STUDENTS DATABASE EXAMPLE
+--------------------------------------------------------------------------------
+Query:
+SELECT *
+FROM students;
+
+
+5. EXPLAINING THE EXAMPLE LINE-BY-LINE
+--------------------------------------------------------------------------------
+- `SELECT *`
+  The asterisk `*` means "all columns".
+- `FROM students;`
+  Reads from the `students` table.
+
+
+6. EXPECTED RESULT
+--------------------------------------------------------------------------------
++------------+---------+-----+------------+-------+------------+------------+
+| student_id | name    | age | department | marks | city       | dob        |
++------------+---------+-----+------------+-------+------------+------------+
+| 101        | Arun    | 20  | CS         | 85    | Chennai    | 2006-03-15 |
+| 102        | Priya   | 21  | DS         | 92    | Chennai    | 2005-07-22 |
+| 103        | Rahul   | 19  | CS         | 76    | Bangalore  | 2007-01-10 |
+| 104        | Divya   | 20  | IT         | 88    | Chennai    | 2006-11-05 |
+| 105        | Karthik | 22  | DS         | 67    | Madurai    | 2004-09-18 |
+| 106        | Sneha   | 20  | IT         | 95    | Bangalore  | 2006-05-30 |
+| 107        | Vikram  | 21  | CS         | 58    | Coimbatore | 2005-12-12 |
+| 108        | Ananya  | 19  | DS         | 82    | Madurai    | 2007-08-04 |
+| 109        | Rajesh  | 22  | IT         | 70    | Salem      | 2004-02-14 |
+| 110        | Meera   | 20  | NULL       | NULL  | Chennai    | 2006-10-25 |
++------------+---------+-----+------------+-------+------------+------------+
+
+
+7. REAL-LIFE USAGE & BEST PRACTICE ADVICE
+--------------------------------------------------------------------------------
+- In Testing / Learning: `SELECT *` is convenient and widely used.
+- In Production Applications: Avoid `SELECT *` because:
+  1. It transfers unnecessary data over the network.
+  2. If someone adds a large image/blob column later, performance drops.
+  3. Explicit column names make application code resilient to schema changes.
+
+
+8. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- `*` acts as shorthand for all columns in the table.
+- Columns are displayed in the exact order in which they were created.
+- For production software, explicitly listing required columns is preferred.

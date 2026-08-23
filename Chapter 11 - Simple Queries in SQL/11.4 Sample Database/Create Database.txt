@@ -1,0 +1,9 @@
+================================================================================
+DATABASE CREATION SCRIPT: students_db
+================================================================================
+
+-- Step 1: Create the students_db database
+CREATE DATABASE students_db;
+
+-- Step 2: Switch context to use the newly created database
+USE students_db;

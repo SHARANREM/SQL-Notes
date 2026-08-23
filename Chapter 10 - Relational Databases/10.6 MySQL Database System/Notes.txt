@@ -1,0 +1,77 @@
+================================================================================
+CHAPTER 10: RELATIONAL DATABASES
+TOPIC 10.6: THE MYSQL DATABASE SYSTEM
+================================================================================
+
+1. WHAT IS MYSQL?
+--------------------------------------------------------------------------------
+MySQL is an open-source Relational Database Management System (RDBMS) that 
+operates using a Client-Server architecture. It uses Structured Query Language 
+(SQL) to define, store, query, and manipulate data across structured tables.
+
+
+2. THE CLIENT-SERVER ARCHITECTURE OF MYSQL
+--------------------------------------------------------------------------------
+MySQL operates on a client-server model:
+
+1. MySQL Server (`mysqld`):
+   - The core database engine running continuously on a host or cloud server.
+   - Listens on TCP port 3306 (by default).
+   - Manages physical file storage, memory caching, query parsing, execution, 
+     data security, concurrency, and backups.
+
+2. MySQL Clients:
+   - Programs, tools, or applications that connect to the MySQL Server to 
+     send SQL queries and receive tabular results.
+   - Examples:
+     * MySQL Command Line Client (`mysql`)
+     * Graphical tools (MySQL Workbench, phpMyAdmin, DBeaver)
+     * Backend applications (Python scripts, Node.js servers, Java apps)
+
+
+3. THE QUERY EXECUTION FLOW IN MYSQL
+--------------------------------------------------------------------------------
+
+   User / Application
+         │
+         ▼  (1) Sends SQL Query (e.g., SELECT * FROM students;)
+   MySQL Client
+         │
+         ▼  (2) Network Request via Port 3306
+   MySQL Server Engine
+         ├── Query Parser & Lexer (Validates SQL syntax)
+         ├── Query Optimizer (Determines fastest execution plan)
+         └── Storage Engine (e.g., InnoDB - Reads/Writes data on disk)
+         │
+         ▼  (3) Retrieves records from Database Table
+      Database (students_db) -> Table (students)
+         │
+         ▼  (4) Compiles tabular result set
+   MySQL Server Engine
+         │
+         ▼  (5) Sends result over network connection
+   MySQL Client (Displays table on terminal or GUI)
+
+
+4. SUMMARY OF MYSQL WORKFLOW
+--------------------------------------------------------------------------------
++------+----------------------+------------------------------------------------+
+| Step | Phase                | Action Taken                                   |
++------+----------------------+------------------------------------------------+
+| 1    | Query Submission     | User types SQL command in client.              |
+| 2    | Transmission         | Client sends command string to MySQL Server.   |
+| 3    | Parsing & Validation | Server verifies syntax and user permissions.   |
+| 4    | Optimization         | Optimizer chooses index and scan strategy.     |
+| 5    | Storage Retrieval    | InnoDB storage engine reads data from disk.    |
+| 6    | Result Delivery      | Server returns formatted rows back to client.  |
++------+----------------------+------------------------------------------------+
+
+
+5. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- MySQL is a Client-Server RDBMS.
+- The server daemon (`mysqld`) listens on port 3306.
+- The client sends SQL text; the server parses, optimizes, executes, and returns 
+  the result set.
+- MySQL supports pluggable storage engines, with InnoDB as the default transactional 
+  engine.

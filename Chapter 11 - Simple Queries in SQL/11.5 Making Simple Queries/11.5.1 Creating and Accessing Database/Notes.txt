@@ -1,0 +1,88 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.5.1: CREATING AND ACCESSING DATABASE
+================================================================================
+
+1. WHAT IS IT?
+--------------------------------------------------------------------------------
+Before creating tables and executing queries, you must create a dedicated 
+database container and tell MySQL which database you wish to work with.
+
+Key Commands:
+- `CREATE DATABASE`: Creates a new named database schema in MySQL.
+- `SHOW DATABASES`: Lists all existing databases on the MySQL server.
+- `USE`: Sets the active/current database for the session.
+- `SELECT DATABASE()`: Returns the name of the currently selected database.
+
+
+2. WHY DO WE USE IT?
+--------------------------------------------------------------------------------
+A single MySQL Server can host hundreds of different databases (e.g., `students_db`, 
+`library_db`, `payroll_db`). The `USE` command tells the server where to execute 
+subsequent queries without having to prefix the table name (e.g., `students` instead 
+of `students_db.students`).
+
+
+3. SYNTAX
+--------------------------------------------------------------------------------
+-- 1. Create a database
+CREATE DATABASE database_name;
+
+-- 2. View all databases
+SHOW DATABASES;
+
+-- 3. Select a database to use
+USE database_name;
+
+-- 4. View active database
+SELECT DATABASE();
+
+
+4. STUDENTS DATABASE EXAMPLE
+--------------------------------------------------------------------------------
+-- Step 1: Create the students database
+CREATE DATABASE students_db;
+
+-- Step 2: Switch to students database
+USE students_db;
+
+
+5. EXPLAINING THE EXAMPLE LINE-BY-LINE
+--------------------------------------------------------------------------------
+- `CREATE DATABASE students_db;`
+  Instructs MySQL to allocate a new catalog named `students_db`.
+- `USE students_db;`
+  Sets `students_db` as the default active database for all following statements.
+  MySQL CLI will respond with: `Database changed`.
+
+
+6. EXPECTED RESULT IN MYSQL CLI
+--------------------------------------------------------------------------------
+Command:
+SHOW DATABASES;
+
+Output:
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| students_db        |
+| sys                |
++--------------------+
+
+
+7. REAL-LIFE USAGE
+--------------------------------------------------------------------------------
+When deploying web apps (e.g., WordPress or custom student portal), the setup script 
+first runs `CREATE DATABASE college_portal; USE college_portal;` before creating 
+user tables.
+
+
+8. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- If you run `CREATE TABLE` without running `USE database_name;`, MySQL throws:
+  `ERROR 1046 (3D000): No database selected`.
+- Database names cannot contain spaces unless quoted.
+- `CREATE DATABASE IF NOT EXISTS db_name;` avoids error if database already exists.

@@ -1,0 +1,112 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.5.5: ELIMINATING REDUNDANT DATA (DISTINCT KEYWORD)
+================================================================================
+
+1. WHAT IS IT?
+--------------------------------------------------------------------------------
+The `DISTINCT` keyword eliminates duplicate rows from the query result set, 
+ensuring that only unique values are returned.
+
+
+2. WHY DO WE USE IT?
+--------------------------------------------------------------------------------
+Multiple students can belong to the same department or reside in the same city. 
+If we query `SELECT department FROM students;`, the values 'CS', 'DS', and 'IT' 
+repeat multiple times. Using `DISTINCT` gives a clean, unique list of departments 
+or cities.
+
+
+3. SYNTAX
+--------------------------------------------------------------------------------
+SELECT DISTINCT column1, column2, ...
+FROM table_name;
+
+
+4. STUDENTS DATABASE EXAMPLE
+--------------------------------------------------------------------------------
+Query 1: Query WITHOUT DISTINCT (Contains Duplicates)
+SELECT department FROM students;
+
+Output 1:
++------------+
+| department |
++------------+
+| CS         |
+| DS         |
+| CS         |
+| IT         |
+| DS         |
+| IT         |
+| CS         |
+| DS         |
+| IT         |
+| NULL       |
++------------+
+10 rows in set.
+
+--------------------------------------------------------------------------------
+Query 2: Query WITH DISTINCT (Duplicates Removed)
+SELECT DISTINCT department
+FROM students;
+
+
+5. EXPLAINING THE EXAMPLE LINE-BY-LINE
+--------------------------------------------------------------------------------
+- `SELECT DISTINCT department`
+  Instructs MySQL to inspect the returned `department` values and discard duplicate 
+  entries, keeping only 1 copy of each distinct value.
+- `FROM students;`
+  Reads data from the `students` table.
+
+
+6. EXPECTED RESULT
+--------------------------------------------------------------------------------
++------------+
+| department |
++------------+
+| CS         |
+| DS         |
+| IT         |
+| NULL       |
++------------+
+4 rows in set.
+
+Note: MySQL treats `NULL` as a single unique value when applying `DISTINCT`.
+
+
+7. MULTI-COLUMN DISTINCT EXAMPLE
+--------------------------------------------------------------------------------
+When multiple columns are specified, `DISTINCT` applies to the combination of columns:
+
+SELECT DISTINCT department, city
+FROM students;
+
+Expected Output:
++------------+------------+
+| department | city       |
++------------+------------+
+| CS         | Chennai    |
+| DS         | Chennai    |
+| CS         | Bangalore  |
+| IT         | Chennai    |
+| DS         | Madurai    |
+| IT         | Bangalore  |
+| CS         | Coimbatore |
+| IT         | Salem      |
+| NULL       | Chennai    |
++------------+------------+
+
+
+8. REAL-LIFE USAGE
+--------------------------------------------------------------------------------
+- Generating dropdown filter menus on web portals (e.g., list of unique cities 
+  where company has customers).
+- Finding all unique product categories available in an e-commerce inventory.
+
+
+9. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- `DISTINCT` must appear immediately after `SELECT`.
+- Multiple `NULL` values are grouped into a single `NULL` in the result.
+- `DISTINCT` operates on the entire selected row combination.

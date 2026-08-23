@@ -1,0 +1,70 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.2.4: COMMENTS IN MYSQL SQL
+================================================================================
+
+1. WHAT IS A COMMENT IN SQL?
+--------------------------------------------------------------------------------
+A comment is non-executable text added to an SQL script or query to explain the 
+logic, provide documentation for developers, or temporarily disable a line during 
+debugging.
+- The MySQL query engine completely ignores comments during parsing and execution.
+
+
+2. TYPES OF COMMENTS IN MYSQL
+--------------------------------------------------------------------------------
+
+A. Single-Line Comments:
+There are two ways to write single-line comments in MySQL:
+
+1. Double Hyphen (`-- `):
+   Standard ANSI SQL comment. Requires a space after the two hyphens in MySQL.
+   
+   Example:
+   -- Query to retrieve all high-scoring students
+   SELECT name, marks 
+   FROM students 
+   WHERE marks > 80; -- Filter only scores above 80
+
+2. Hash Symbol (`#`):
+   MySQL-specific single-line comment.
+   
+   Example:
+   # Author: Teacher
+   # Purpose: Filter CS students
+   SELECT name FROM students WHERE department = 'CS';
+
+
+B. Multi-Line (Block) Comments:
+Enclosed between `/*` and `*/`. Useful for long explanations or commenting out 
+multiple SQL lines.
+
+Example:
+/*
+  Database: students_db
+  Table: students
+  Description: Generates merit list for Semester 1
+  Date: 2026-08-22
+*/
+SELECT student_id, name, marks
+FROM students
+WHERE marks >= 75;
+
+
+3. SUMMARY TABLE OF COMMENT SYNTAX
+--------------------------------------------------------------------------------
++-------------------+----------------------------+-----------------------------+
+| Comment Type      | Syntax                     | Standard / Dialect          |
++-------------------+----------------------------+-----------------------------+
+| Single-line (1)   | `-- comment text`          | ANSI SQL Standard           |
+| Single-line (2)   | `# comment text`           | MySQL specific extension    |
+| Multi-line        | `/* comment text */`       | ANSI SQL Standard           |
++-------------------+----------------------------+-----------------------------+
+
+
+4. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- Comments improve code readability and maintainability in production scripts.
+- In MySQL, `--` MUST be followed by at least one space or control character.
+- `/* ... */` can span across multiple lines.
+- Comments are ignored by the database server during execution.

@@ -1,0 +1,89 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.5.10: USING COLUMN ALIASES (AS KEYWORD)
+================================================================================
+
+1. WHAT IS IT?
+--------------------------------------------------------------------------------
+A Column Alias is a temporary, user-friendly label or heading assigned to a column 
+or calculated expression in the query output using the `AS` keyword.
+- Aliases exist ONLY for the duration of the query output.
+- Aliases do NOT rename the actual column in the database table.
+
+
+2. WHY DO WE USE IT?
+--------------------------------------------------------------------------------
+1. Improved Readability:
+   Calculated expressions like `marks + 5` or `marks * 100 / 150` produce ugly, 
+   cluttered headers. Aliases give clean headers like `Grace_Marks` or `Percentage`.
+2. Clear Business Terms:
+   Abbreviated database column names like `dob` or `dept` can be displayed as 
+   `Date_of_Birth` and `Department`.
+3. Application Integration:
+   Backend APIs and frontend forms often require specific JSON key names.
+
+
+3. SYNTAX
+--------------------------------------------------------------------------------
+-- Without spaces in alias:
+SELECT column_name AS alias_name
+FROM table_name;
+
+-- With spaces in alias (Enclose in single or double quotes):
+SELECT column_name AS 'Alias Name'
+FROM table_name;
+
+-- Note: The 'AS' keyword is optional in SQL, but writing 'AS' is best practice:
+SELECT column_name alias_name FROM table_name;
+
+
+4. STUDENTS DATABASE EXAMPLE
+--------------------------------------------------------------------------------
+Query:
+SELECT 
+    name AS Student_Name, 
+    marks AS Original_Score, 
+    marks + 5 AS Final_Marks,
+    city AS 'Home City'
+FROM students;
+
+
+5. EXPLAINING THE EXAMPLE LINE-BY-LINE
+--------------------------------------------------------------------------------
+- `name AS Student_Name` : Renames the output heading of `name` to `Student_Name`.
+- `marks AS Original_Score` : Sets header to `Original_Score`.
+- `marks + 5 AS Final_Marks` : Assigns clear label `Final_Marks` to the calculated column.
+- `city AS 'Home City'` : Uses quotes to allow a space inside the alias name.
+- `FROM students;` : Reads data from the `students` table.
+
+
+6. EXPECTED RESULT
+--------------------------------------------------------------------------------
++--------------+----------------+-------------+------------+
+| Student_Name | Original_Score | Final_Marks | Home City  |
++--------------+----------------+-------------+------------+
+| Arun         | 85             |          90 | Chennai    |
+| Priya        | 92             |          97 | Chennai    |
+| Rahul        | 76             |          81 | Bangalore  |
+| Divya        | 88             |          93 | Chennai    |
+| Karthik      | 67             |          72 | Madurai    |
+| Sneha        | 95             |         100 | Bangalore  |
+| Vikram       | 58             |          63 | Coimbatore |
+| Ananya       | 82             |          87 | Madurai    |
+| Rajesh       | 70             |          75 | Salem      |
+| Meera        | NULL           |        NULL | Chennai    |
++--------------+----------------+-------------+------------+
+
+
+7. REAL-LIFE USAGE
+--------------------------------------------------------------------------------
+Financial reporting:
+`SELECT emp_name AS 'Employee Name', monthly_salary * 12 AS 'Annual CTC' FROM employees;`
+
+
+8. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- `AS` keyword creates a temporary header for the query output.
+- If an alias contains spaces or special characters, enclose it in quotes: `'Annual Salary'`.
+- You CANNOT use a column alias in the `WHERE` clause in the same query (because 
+  `WHERE` is evaluated before `SELECT`).

@@ -1,0 +1,55 @@
+================================================================================
+CHAPTER 10: RELATIONAL DATABASES
+TOPIC 10.8: MYSQL AND SQL (DISTINCTION AND CONCEPTS)
+================================================================================
+
+1. CLARIFYING KEY TERMS: SQL VS. MYSQL VS. DATABASE VS. DBMS VS. RDBMS
+--------------------------------------------------------------------------------
+Beginners often confuse SQL with MySQL. Here is the clear distinction:
+
++---------------+-------------------------------------+------------------------+
+| Term          | Definition                          | Real-World Example     |
++---------------+-------------------------------------+------------------------+
+| Data          | Raw facts and figures               | 'Arun', 85, 'CS'       |
+| Database      | Structured container of data        | `students_db`          |
+| DBMS          | Software managing general databases | File/hierarchical db   |
+| RDBMS         | Software managing relational tables | MySQL, PostgreSQL      |
+| SQL           | The language used to talk to RDBMS  | `SELECT * FROM ...`    |
+| MySQL         | A specific RDBMS brand product      | MySQL Server 8.0       |
++---------------+-------------------------------------+------------------------+
+
+
+2. SQL VS. MYSQL: KEY COMPARISON TABLE
+--------------------------------------------------------------------------------
++-------------------+----------------------------+-----------------------------+
+| Feature           | SQL                        | MySQL                       |
++-------------------+----------------------------+-----------------------------+
+| What is it?       | Standard Query Language    | RDBMS Software Application  |
+| Nature            | A programming language     | A database software system  |
+| Standardization   | ANSI / ISO standard        | Proprietary / Open-source   |
+| Function          | Expresses queries & rules  | Stores, executes, retrieves |
+| Updates           | Updated by ANSI committees | Updated by Oracle engineers |
+| Alternatives      | QBE, Datalog               | Oracle, PostgreSQL, SQLite  |
++-------------------+----------------------------+-----------------------------+
+
+Analogy:
+- SQL is English (the language you speak).
+- MySQL is a specific Person (who understands English and performs the task).
+- PostgreSQL and Oracle are other people who also speak the same English (SQL).
+
+
+3. WHAT IS AN RDBMS?
+--------------------------------------------------------------------------------
+An RDBMS (Relational Database Management System) is an advanced DBMS built 
+specifically on the relational model:
+- Data is stored in 2D tables with rows and columns.
+- Tables relate to each other through primary and foreign keys.
+- Guarantees ACID properties for reliable transactions.
+- Enforces strict constraints (Unique, Not Null, Foreign Key).
+
+
+4. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- SQL is the standard query language.
+- MySQL is a popular open-source RDBMS software implementation that uses SQL.
+- A database is the repository; RDBMS is the software tool; SQL is the language.

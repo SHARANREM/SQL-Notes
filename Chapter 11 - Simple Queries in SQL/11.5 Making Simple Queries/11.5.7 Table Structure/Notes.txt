@@ -1,0 +1,79 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.5.7: VIEWING STRUCTURE OF A TABLE
+================================================================================
+
+1. WHAT IS IT?
+--------------------------------------------------------------------------------
+Viewing the structure of a table displays the metadata and schema definition of 
+the table: column names, data types, nullability, primary key indicators, 
+default values, and extra properties.
+
+Key MySQL Commands:
+- `DESCRIBE table_name;` (or shorthand `DESC table_name;`)
+- `SHOW COLUMNS FROM table_name;`
+- `SHOW CREATE TABLE table_name;` (shows the exact SQL script used to create it)
+
+
+2. WHY DO WE USE IT?
+--------------------------------------------------------------------------------
+- Before writing queries, developers need to verify column names and exact spellings.
+- Checks if a column accepts `NULL` or requires values.
+- Identifies the Primary Key column.
+- Checks maximum allowed character lengths (e.g., `VARCHAR(50)`).
+
+
+3. SYNTAX
+--------------------------------------------------------------------------------
+DESCRIBE table_name;
+-- or
+DESC table_name;
+
+
+4. STUDENTS DATABASE EXAMPLE
+--------------------------------------------------------------------------------
+Query:
+DESCRIBE students;
+
+
+5. EXPLAINING THE OUTPUT FIELDS
+--------------------------------------------------------------------------------
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| Field   : The name of the column (e.g., `student_id`, `name`).               |
+| Type    : Data type and size allocated (e.g., `INT`, `VARCHAR(50)`).          |
+| Null    : `YES` if column can store NULL; `NO` if NOT NULL is enforced.       |
+| Key     : `PRI` indicates Primary Key; `UNI` for Unique; `MUL` for Index.     |
+| Default : Default value assigned if none is provided during INSERT.           |
+| Extra   : Additional properties (e.g., `auto_increment`).                    |
++-------+-------------+------+-----+---------+-------+
+
+
+6. EXPECTED RESULT
+--------------------------------------------------------------------------------
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| student_id | int         | NO   | PRI | NULL    |       |
+| name       | varchar(50) | NO   |     | NULL    |       |
+| age        | int         | YES  |     | NULL    |       |
+| department | varchar(30) | YES  |     | NULL    |       |
+| marks      | int         | YES  |     | NULL    |       |
+| city       | varchar(50) | YES  |     | NULL    |       |
+| dob        | date        | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+7 rows in set.
+
+
+7. REAL-LIFE USAGE
+--------------------------------------------------------------------------------
+A newly joined software engineer explores an existing enterprise database by 
+running `DESCRIBE` on unfamiliar tables to understand column names and constraints.
+
+
+8. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- `DESC` is the accepted shorthand for `DESCRIBE`.
+- `DESCRIBE` displays the table schema, NOT the data rows inside it.
+- Primary key columns show `PRI` in the `Key` column and `NO` in the `Null` column.

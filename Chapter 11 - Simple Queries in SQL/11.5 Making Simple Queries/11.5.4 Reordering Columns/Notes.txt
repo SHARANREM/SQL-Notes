@@ -1,0 +1,75 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.5.4: REORDERING COLUMNS IN QUERY RESULTS
+================================================================================
+
+1. WHAT IS IT?
+--------------------------------------------------------------------------------
+Reordering columns means changing the sequence in which columns appear in the query 
+result set by specifying their order in the `SELECT` list.
+- Reordering affects ONLY the output display of that specific query.
+- It does NOT alter the physical structure or column order of the underlying table on disk.
+
+
+2. WHY DO WE USE IT?
+--------------------------------------------------------------------------------
+- Teachers or managers often want reports formatted in a specific order (e.g., 
+  displaying `name` first, then `marks`, then `department`).
+- Customizing column order makes exported data (e.g., CSV/Excel reports) match 
+  client expectations.
+
+
+3. SYNTAX
+--------------------------------------------------------------------------------
+SELECT column_B, column_A, column_C
+FROM table_name;
+
+
+4. STUDENTS DATABASE EXAMPLE
+--------------------------------------------------------------------------------
+Original Table Column Order:
+`student_id`, `name`, `age`, `department`, `marks`, `city`, `dob`
+
+Reordered Query:
+SELECT name, marks, department, student_id
+FROM students;
+
+
+5. EXPLAINING THE EXAMPLE LINE-BY-LINE
+--------------------------------------------------------------------------------
+- `SELECT name, marks, department, student_id`
+  Instructs MySQL to display `name` as the 1st column, `marks` as the 2nd, 
+  `department` as the 3rd, and `student_id` as the 4th column.
+- `FROM students;`
+  Retrieves data from the `students` table.
+
+
+6. EXPECTED RESULT
+--------------------------------------------------------------------------------
++-----------+-------+------------+------------+
+| name      | marks | department | student_id |
++-----------+-------+------------+------------+
+| Arun      | 85    | CS         | 101        |
+| Priya     | 92    | DS         | 102        |
+| Rahul     | 76    | CS         | 103        |
+| Divya     | 88    | IT         | 104        |
+| Karthik   | 67    | DS         | 105        |
+| Sneha     | 95    | IT         | 106        |
+| Vikram    | 58    | CS         | 107        |
+| Ananya    | 82    | DS         | 108        |
+| Rajesh    | 70    | IT         | 109        |
+| Meera     | NULL  | NULL       | 110        |
++-----------+-------+------------+------------+
+
+
+7. REAL-LIFE USAGE
+--------------------------------------------------------------------------------
+Printing a Student Marksheet where the school administration requires Student Name 
+and Total Marks on the left, followed by Roll Number and Section on the right.
+
+
+8. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- The result set displays columns from left to right matching the exact sequence 
+  in the `SELECT` clause.
+- Reordering query columns has zero impact on the actual database schema.

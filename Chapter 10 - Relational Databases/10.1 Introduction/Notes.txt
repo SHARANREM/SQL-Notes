@@ -1,0 +1,97 @@
+================================================================================
+CHAPTER 10: RELATIONAL DATABASES
+TOPIC 10.1: INTRODUCTION TO DATABASES
+================================================================================
+
+1. WHAT IS DATA VS. INFORMATION?
+--------------------------------------------------------------------------------
+- Data: Raw, unorganized facts, figures, symbols, or observations that lack context.
+  Examples: "Arun", 21, "CS", 85.
+- Information: Processed, structured, and meaningful data that provides context 
+  and helps in decision-making.
+  Example: "Arun is a 21-year-old Computer Science student with a score of 85%."
+
++----------------+-------------------------------------------------------------+
+| Concept        | Meaning & Example                                           |
++----------------+-------------------------------------------------------------+
+| Data           | Raw facts without context (e.g., 9845012345, 45000)         |
+| Information    | Formatted data with context (e.g., Phone: 9845012345,       |
+|                | Salary: Rs. 45,000)                                         |
++----------------+-------------------------------------------------------------+
+
+
+2. WHAT IS A DATABASE?
+--------------------------------------------------------------------------------
+A database is an organized collection of logically related data stored in a 
+structured format so that it can be easily accessed, managed, searched, updated, 
+and maintained.
+
+Key Characteristics of a Database:
+- Structured storage (organized into tables/records).
+- Persistent storage (stored permanently on non-volatile disks).
+- Fast and selective retrieval.
+- Multi-user accessibility with concurrency control.
+- Security and access authorization.
+
+
+3. WHAT IS A RELATIONAL DATABASE?
+--------------------------------------------------------------------------------
+A Relational Database is a type of database that stores data in structured 
+two-dimensional grids called tables (relations) consisting of rows (records) 
+and columns (fields).
+
+Why is it called "Relational"?
+- It is based on the Relational Model introduced by Dr. E.F. Codd in 1970.
+- In mathematical set theory, a table is formally termed a "Relation".
+- Data in one table can be linked or "related" to data in another table using 
+  common fields (keys).
+
+
+4. WHY DO WE NEED DATABASES?
+--------------------------------------------------------------------------------
+Traditional paper records or simple text files fail when data volume grows:
+- Searching through millions of records manually or linearly is too slow.
+- Concurrent updates by multiple users cause overwriting and data corruption.
+- Maintaining consistent backups and preventing unauthorized access is hard.
+- Databases solve these problems by providing indexing, transactions, security, 
+  and multi-user management.
+
+
+5. REAL-LIFE EXAMPLES
+--------------------------------------------------------------------------------
+- College Student Management: Storing student profiles, enrollment, courses, 
+  attendance, marks, and fee payment history.
+- Banking Systems: Managing account holder details, balances, deposits, 
+  withdrawals, and fund transfers.
+- E-Commerce Platforms (e.g., Amazon, Flipkart): Managing product catalogs, 
+  customer carts, orders, invoices, and shipment tracking.
+- Hospital Management: Managing patient records, doctor schedules, diagnostic 
+  reports, and bed allocations.
+- Railway & Airline Ticketing: Handling live seat reservations, passenger 
+  manifests, route schedules, and cancellations.
+
+
+6. BASIC IDEA OF TABLES
+--------------------------------------------------------------------------------
+In a relational database, data is held in Tables (Relations).
+- Table Name: Represents the entity (e.g., Students, Courses).
+- Columns (Fields/Attributes): Vertical columns defining properties (e.g., name, age).
+- Rows (Records/Tuples): Horizontal rows representing single individual items.
+
+Sample Students Table:
++------------+---------+-----+------------+-------+-----------+
+| student_id | name    | age | department | marks | city      |
++------------+---------+-----+------------+-------+-----------+
+| 101        | Arun    | 20  | CS         | 85    | Chennai   |
+| 102        | Priya   | 21  | DS         | 92    | Chennai   |
+| 103        | Rahul   | 19  | CS         | 76    | Bangalore |
++------------+---------+-----+------------+-------+-----------+
+
+
+7. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- Data is raw; Information is processed and meaningful.
+- A database stores structured, related data for easy retrieval and manipulation.
+- A relational database organizes data into tables (relations) of rows and columns.
+- The relational model was proposed by Dr. E.F. Codd in 1970.
+- Databases are the foundation of modern web, mobile, and enterprise software.

@@ -1,0 +1,100 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.5.17: CONDITION BASED ON A LIST (IN OPERATOR)
+================================================================================
+
+1. WHAT IS THE IN OPERATOR?
+--------------------------------------------------------------------------------
+The `IN` operator checks if a column's value matches ANY value in a specified list 
+of literal values (or subquery result set).
+- It acts as a concise shorthand for multiple `OR` conditions.
+
+
+2. WHY DO WE USE IT?
+--------------------------------------------------------------------------------
+Without `IN`, checking multiple discrete values requires verbose repetition:
+`WHERE department = 'CS' OR department = 'DS' OR department = 'IT'`
+
+With `IN`, the syntax is clean, concise, and easy to maintain:
+`WHERE department IN ('CS', 'DS', 'IT')`
+
+
+3. SYNTAX
+--------------------------------------------------------------------------------
+-- Matching any item in the list:
+SELECT column1, column2
+FROM table_name
+WHERE column_name IN (value1, value2, value3, ...);
+
+-- Not matching any item in the list:
+SELECT column1, column2
+FROM table_name
+WHERE column_name NOT IN (value1, value2, value3, ...);
+
+
+4. STUDENTS DATABASE EXAMPLES
+--------------------------------------------------------------------------------
+
+Example 1: Using IN with Text
+Scenario: Find all students who belong to either the 'CS' or 'DS' department.
+Query:
+SELECT name, department, marks
+FROM students
+WHERE department IN ('CS', 'DS');
+
+Expected Output 1:
++---------+------------+-------+
+| name    | department | marks |
++---------+------------+-------+
+| Arun    | CS         |    85 |
+| Priya   | DS         |    92 |
+| Rahul   | CS         |    76 |
+| Karthik | DS         |    67 |
+| Vikram  | CS         |    58 |
+| Ananya  | DS         |    82 |
++---------+------------+-------+
+
+--------------------------------------------------------------------------------
+
+Example 2: Using IN with Numbers
+Scenario: Find student records with student IDs 101, 104, or 108.
+Query:
+SELECT student_id, name, city
+FROM students
+WHERE student_id IN (101, 104, 108);
+
+Expected Output 2:
++------------+--------+---------+
+| student_id | name   | city    |
++------------+--------+---------+
+| 101        | Arun   | Chennai |
+| 104        | Divya  | Chennai |
+| 108        | Ananya | Madurai |
++------------+--------+---------+
+
+--------------------------------------------------------------------------------
+
+Example 3: Using NOT IN
+Scenario: Find students who do NOT reside in 'Chennai' or 'Bangalore'.
+Query:
+SELECT name, city
+FROM students
+WHERE city NOT IN ('Chennai', 'Bangalore');
+
+Expected Output 3:
++---------+------------+
+| name    | city       |
++---------+------------+
+| Karthik | Madurai    |
+| Vikram  | Coimbatore |
+| Ananya  | Madurai    |
+| Rajesh  | Salem      |
++---------+------------+
+
+
+5. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- `column IN (A, B)` is equivalent to `(column = A OR column = B)`.
+- List items must match the column's data type (strings in quotes, numbers unquoted).
+- CAUTION with `NOT IN`: If the list contains `NULL` (e.g., `NOT IN ('CS', NULL)`), 
+  the whole expression evaluates to UNKNOWN and returns 0 rows!

@@ -1,0 +1,17 @@
+================================================================================
+INSERT SCRIPT: DEPARTMENTS TABLE (10 DEPARTMENTS)
+================================================================================
+
+USE students_db;
+
+INSERT INTO departments (department_id, department_name, hod_name) VALUES
+(1, 'Computer Science', 'Dr. Kumar Swamy'),
+(2, 'Data Science', 'Dr. Priya Sharma'),
+(3, 'Information Technology', 'Dr. Arun Mohan'),
+(4, 'Commerce', 'Dr. Rajesh Nair'),
+(5, 'Mathematics', 'Dr. Lakshmi Raman'),
+(6, 'Physics', 'Dr. Sundar Pichappan'),
+(7, 'English', 'Dr. Elizabeth George'),
+(8, 'Business Administration', 'Dr. Venkat Raghavan'),
+(9, 'Electronics', 'Dr. Anitha Suresh'),
+(10, 'Chemistry', 'Dr. Balaji Govind');

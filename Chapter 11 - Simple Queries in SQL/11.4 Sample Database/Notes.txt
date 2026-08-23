@@ -1,0 +1,147 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.4: THE COMPLETE STUDENTS PRACTICE DATABASE (DOCUMENTATION & NOTES)
+================================================================================
+
+1. INTRODUCTION TO students_db
+--------------------------------------------------------------------------------
+The `students_db` database is the primary, consistent practice environment 
+designed specifically for learning Relational Database Management Systems (RDBMS) 
+and SQL simple queries.
+
+Instead of switching between disconnected, artificial toy tables in every lesson, 
+`students_db` provides a realistic, multi-table university management schema 
+containing hundreds of records designed with intentional data variations to master 
+every clause and function in the SQL curriculum.
+
+
+2. SCHEMA SUMMARY TABLE
+--------------------------------------------------------------------------------
+| Table Name   | Primary Key    | Foreign Keys                   | Purpose                                     | Records |
+|--------------|----------------|--------------------------------|---------------------------------------------|---------|
+| departments  | department_id  | None                           | Master record of university departments     | 10      |
+| courses      | course_id      | department_id → departments   | Master record of academic course offerings   | 28      |
+| students     | student_id     | department_id → departments   | Comprehensive demographic & student records | 150     |
+| enrollments  | enrollment_id  | student_id → students          | Tracks which student attends which course   | 302     |
+|              |                | course_id → courses            | and their awarded grades                    |         |
+
+
+3. ENTITY RELATIONSHIP DIAGRAM (TEXT ARCHITECTURE)
+--------------------------------------------------------------------------------
+
+                +-------------------+
+                |    departments    |
+                +-------------------+
+                          |
+                          | 1:N (department_id)
+                          v
+                +-------------------+
+                |     students      |
+                +-------------------+
+                          |
+                          | 1:N (student_id)
+                          v
+                +-------------------+
+                |    enrollments    |
+                +-------------------+
+                          ^
+                          | 1:N (course_id)
+                          |
+                +-------------------+
+                |      courses      |
+                +-------------------+
+
+RELATIONSHIP EXPLANATIONS:
+- departments → students: One department can have many students. Each student belongs to exactly one department (via department_id).
+- departments → courses: One department offers multiple courses. Each course is administered by one department (via department_id).
+- students → enrollments: One student can register for multiple courses over several semesters.
+- courses → enrollments: One course can be attended by multiple enrolled students.
+
+
+4. DETAILED TABLE DEFINITIONS & ATTRIBUTE DICTIONARIES
+--------------------------------------------------------------------------------
+
+TABLE 1: departments
+Purpose: Stores administrative departments with Head of Department (HOD) details.
++-----------------+--------------+-------------+----------------------------------------------+
+| Column Name     | Data Type    | Constraint  | Description                                  |
++-----------------+--------------+-------------+----------------------------------------------|
+| department_id   | INT          | PRIMARY KEY | Unique identification number (1 to 10)       |
+| department_name | VARCHAR(100) | NOT NULL    | Full official title of the department        |
+| hod_name        | VARCHAR(100) | NOT NULL    | Faculty Head of Department                   |
++-----------------+--------------+-------------+----------------------------------------------+
+
+TABLE 2: courses
+Purpose: Stores academic subject specifications and credit allocations.
++---------------+--------------+-------------+----------------------------------------------+
+| Column Name   | Data Type    | Constraint  | Description                                  |
++---------------+--------------+-------------+----------------------------------------------|
+| course_id     | INT          | PRIMARY KEY | Unique identification number (101 to 803)    |
+| course_name   | VARCHAR(100) | NOT NULL    | Title of the curriculum subject              |
+| department_id | INT          | FOREIGN KEY | References departments(department_id)        |
+| credits       | INT          | CHECK (> 0) | Course credit weightage (2 to 4 credits)     |
++---------------+--------------+-------------+----------------------------------------------+
+
+TABLE 3: students
+Purpose: Central repository of personal, demographic, contact, and academic status.
++-----------------------+--------------+-------------+------------------------------------------+
+| Column Name           | Data Type    | Constraint  | Description                              |
++-----------------------+--------------+-------------+------------------------------------------+
+| student_id            | INT          | PRIMARY KEY | Unique student roll number (1001 - 1150) |
+| first_name            | VARCHAR(50)  | NOT NULL    | Given first name of student              |
+| last_name             | VARCHAR(50)  | NOT NULL    | Family surname / initial                 |
+| gender                | VARCHAR(10)  | NOT NULL    | 'Male', 'Female', or 'Other'             |
+| date_of_birth         | DATE         | NOT NULL    | Date of Birth (YYYY-MM-DD)               |
+| age                   | INT          | NOT NULL    | Current age in completed years           |
+| email                 | VARCHAR(100) | NULLABLE    | Institutional email address (may be NULL)|
+| phone                 | VARCHAR(20)  | NULLABLE    | Mobile contact number (may be NULL)      |
+| department_id         | INT          | FOREIGN KEY | References departments(department_id)    |
+| admission_year        | INT          | NOT NULL    | Year enrolled (2021, 2022, 2023, 2024)   |
+| city                  | VARCHAR(50)  | NOT NULL    | Domicile city of origin                  |
+| marks                 | INT          | NULLABLE    | Cumulative percentage marks (45 to 99)   |
+| attendance_percentage | DECIMAL(5,2) | NULLABLE    | Attendance rate (52.00 to 99.50)         |
++-----------------------+--------------+-------------+------------------------------------------+
+
+TABLE 4: enrollments
+Purpose: Junction entity mapping student course registrations and semester performance.
++-----------------+-------------+-------------+----------------------------------------------+
+| Column Name     | Data Type   | Constraint  | Description                                  |
++-----------------+-------------+-------------+----------------------------------------------|
+| enrollment_id   | INT         | PRIMARY KEY | Unique registration ledger ID (5001 - 5302)  |
+| student_id      | INT         | FOREIGN KEY | References students(student_id)              |
+| course_id       | INT         | FOREIGN KEY | References courses(course_id)                |
+| enrollment_date | DATE        | NOT NULL    | Date of semester course registration         |
+| semester        | VARCHAR(20) | NOT NULL    | Academic term (e.g. 'Semester 1')            |
+| grade           | VARCHAR(5)  | NULLABLE    | Final Grade ('A+', 'A', 'B', 'P', 'F', NULL) |
++-----------------+-------------+-------------+----------------------------------------------+
+
+
+5. INTENTIONAL PEDAGOGICAL DESIGN & DATA QUALITY
+--------------------------------------------------------------------------------
+The dataset is intentionally populated with realistic distribution variations 
+to support every SQL operation taught in Chapter 11:
+
+1. DUPLICATE VALUES (for DISTINCT practice):
+   - Multiple students from the same city (e.g. 35+ from Chennai, 20+ from Bangalore).
+   - Multiple students sharing identical marks (e.g., marks = 85, 88, 92).
+   - Multiple courses offered per department.
+
+2. NUMERIC VALUE RANGES (for Comparison Operators & BETWEEN):
+   - Marks ranging from 45 to 99.
+   - Attendance percentage ranging from 52.00% to 99.50%.
+   - Student ages ranging from 19 to 22.
+
+3. INTENTIONAL NULL VALUES (for IS NULL / IS NOT NULL practice):
+   - Some students have `NULL` email or `NULL` phone number (e.g. Student 1010, 1020, 1149).
+   - Ongoing course enrollments have `NULL` grade until semester evaluations conclude.
+   - Student 1010 has `NULL` marks and `NULL` attendance to demonstrate how aggregate
+     functions (like AVG and COUNT) handle or omit missing values.
+
+4. DIVERSE STRING PATTERNS (for LIKE wildcard patterns):
+   - Names beginning with 'A' (Arun, Ananya, Amit, Ashok, Aakash, Ajay, Anirudh).
+   - Names containing 'an' (Nandhini, Janani, Manikandan, Farhan, Ananya).
+   - Names with specific second characters like '_r' (Arun, Priya, Pranitha, Trisha).
+
+5. TEMPORAL DATES (for Date/Time functions):
+   - Dates of birth spanning multiple months and years (2002 to 2005).
+   - Admission years from 2021 to 2023.

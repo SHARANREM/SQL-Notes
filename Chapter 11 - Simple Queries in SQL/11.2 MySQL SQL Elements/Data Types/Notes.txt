@@ -1,0 +1,92 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.2.2: DATA TYPES IN MYSQL
+================================================================================
+
+1. WHAT IS A DATA TYPE?
+--------------------------------------------------------------------------------
+A Data Type specifies the kind of value a table column can hold, the storage 
+format, and the operations that can be performed on it.
+
+When creating tables, defining appropriate data types ensures:
+- Data Integrity (prevents invalid inputs, e.g., text in an age field).
+- Storage Efficiency (allocates optimal bytes on disk).
+- Query Performance (fast indexing and calculation).
+
+
+2. COMMONLY USED MYSQL DATA TYPES
+--------------------------------------------------------------------------------
+
+A. NUMERIC DATA TYPES
++-------------------+--------------------------------+-------------------------+
+| Data Type         | Description & Range            | Sample Column & Value   |
++-------------------+--------------------------------+-------------------------+
+| INT (or INTEGER)  | Standard whole numbers         | `student_id INT`        |
+|                   | (-2 billion to +2 billion)     | Example: 101, 102       |
+| TINYINT           | Very small integer (-128..127) | `semester TINYINT`      |
+|                   | Often used for booleans (0/1)  | Example: 4              |
+| DECIMAL(M, D)     | Exact fixed-point numbers.     | `fee_amount DECIMAL(8,2)`|
+|                   | M = total digits, D = decimals | Example: 45000.50       |
+| FLOAT / DOUBLE    | Floating-point approximate     | `gpa FLOAT`             |
+|                   | decimal numbers                | Example: 8.75           |
++-------------------+--------------------------------+-------------------------+
+
+B. STRING / CHARACTER DATA TYPES
++-------------------+--------------------------------+-------------------------+
+| Data Type         | Description & Memory Handling  | Sample Column & Value   |
++-------------------+--------------------------------+-------------------------+
+| CHAR(size)        | Fixed-length string (0 to 255).| `gender CHAR(1)`        |
+|                   | Pads spaces if shorter.        | Example: 'M', 'F'       |
+| VARCHAR(size)     | Variable-length string (0 to   | `name VARCHAR(50)`      |
+|                   | 65,535). Saves disk space.     | Example: 'Arun Kumar'   |
+| TEXT              | Long-form text block (up to    | `remarks TEXT`          |
+|                   | 65,535 bytes).                 | Example: Long comment   |
++-------------------+--------------------------------+-------------------------+
+
+C. DATE & TIME DATA TYPES
++-------------------+--------------------------------+-------------------------+
+| Data Type         | Format & Description           | Sample Column & Value   |
++-------------------+--------------------------------+-------------------------+
+| DATE              | Format: YYYY-MM-DD             | `dob DATE`              |
+|                   | Stores year, month, and day    | Example: '2005-04-12'   |
+| TIME              | Format: HH:MM:SS               | `class_time TIME`       |
+|                   | Stores hours, minutes, seconds | Example: '09:30:00'     |
+| DATETIME          | Format: YYYY-MM-DD HH:MM:SS    | `joined_at DATETIME`    |
+|                   | Combined date and time         | Example: '2026-08-01    |
+|                   |                                | 10:00:00'               |
++-------------------+--------------------------------+-------------------------+
+
+
+3. CHAR VS. VARCHAR: THE CLASSIC COMPARISON
+--------------------------------------------------------------------------------
++-------------------+----------------------------+-----------------------------+
+| Feature           | CHAR(10)                   | VARCHAR(10)                 |
++-------------------+----------------------------+-----------------------------+
+| Length Type       | Fixed length               | Variable length             |
+| Storage for 'Hi'  | 10 bytes (padded 8 spaces) | 3 bytes (2 chars + 1 byte)  |
+| Memory Efficiency | Wasteful for varying text  | Highly space efficient      |
+| Performance Speed | Marginally faster access   | Slightly more processing    |
+| Best Used For     | State codes ('TN', 'KA'),  | Names, addresses, emails,   |
+|                   | Pin codes, Gender ('M'/'F')| departments                 |
++-------------------+----------------------------+-----------------------------+
+
+
+4. DATA TYPES IN THE STUDENTS TABLE
+--------------------------------------------------------------------------------
+CREATE TABLE students (
+    student_id INT PRIMARY KEY,        -- Numeric identifier
+    name VARCHAR(50) NOT NULL,         -- Variable length string
+    age INT,                           -- Whole number
+    department VARCHAR(30),            -- Variable length string
+    marks INT,                         -- Integer test score (0-100)
+    city VARCHAR(50)                   -- City name
+);
+
+
+5. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- Use `INT` for primary keys, age, roll numbers, and counts.
+- Use `VARCHAR(n)` for text of unpredictable length (names, emails, cities).
+- Use `CHAR(n)` for fixed-length codes (gender 'M'/'F', state codes 'NY', 'CA').
+- Use `DECIMAL(p, s)` for currency and precise financial amounts.
+- Use `DATE` in standard 'YYYY-MM-DD' format.

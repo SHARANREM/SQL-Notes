@@ -1,0 +1,79 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.5.9: SCALAR EXPRESSIONS WITH SELECTED FIELDS
+================================================================================
+
+1. WHAT IS IT?
+--------------------------------------------------------------------------------
+A Scalar Expression is an expression that combines table column values with 
+constants, arithmetic operators, or functions. The expression is evaluated 
+individually for every single row in the result set.
+- A scalar expression computes a derived/calculated value on the fly.
+- It does NOT modify the original data stored in the table.
+
+
+2. WHY DO WE USE IT?
+--------------------------------------------------------------------------------
+- Adding grace marks to student exam scores.
+- Computing annual salary from monthly pay (`salary * 12`).
+- Applying a percentage discount or tax to product prices.
+- Calculating projected age or years of service.
+
+
+3. SYNTAX
+--------------------------------------------------------------------------------
+SELECT column_name, column_name + constant_or_expression
+FROM table_name;
+
+
+4. STUDENTS DATABASE EXAMPLE
+--------------------------------------------------------------------------------
+Scenario: The college decides to award 5 grace marks to every student for sports day.
+
+Query:
+SELECT name, marks, marks + 5
+FROM students;
+
+
+5. EXPLAINING THE EXAMPLE LINE-BY-LINE
+--------------------------------------------------------------------------------
+- `SELECT name, marks, marks + 5`
+  For every student row, MySQL fetches the `name`, original `marks`, and dynamically 
+  evaluates `marks + 5` to produce a third computed column.
+- `FROM students;`
+  Retrieves rows from the `students` table.
+
+
+6. EXPECTED RESULT
+--------------------------------------------------------------------------------
++-----------+-------+-----------+
+| name      | marks | marks + 5 |
++-----------+-------+-----------+
+| Arun      | 85    |        90 |
+| Priya     | 92    |        97 |
+| Rahul     | 76    |        81 |
+| Divya     | 88    |        93 |
+| Karthik   | 67    |        72 |
+| Sneha     | 95    |       100 |
+| Vikram    | 58    |        63 |
+| Ananya    | 82    |        87 |
+| Rajesh    | 70    |        75 |
+| Meera     | NULL  |      NULL |
++-----------+-------+-----------+
+10 rows in set.
+
+Note: Notice that for Meera, `NULL + 5` produces `NULL`. Any arithmetic operation 
+on NULL yields NULL.
+
+
+7. REAL-LIFE USAGE
+--------------------------------------------------------------------------------
+In an e-commerce billing portal:
+`SELECT item_name, price, price * 0.90 AS discounted_price FROM products;`
+
+
+8. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- Scalar expressions do not change the table data stored on disk.
+- If a column value is NULL, the expression result for that row will also be NULL.
+- Column expressions can combine multiple columns (e.g., `theory_marks + practical_marks`).

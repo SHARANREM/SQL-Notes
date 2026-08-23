@@ -1,0 +1,55 @@
+================================================================================
+TABLE CREATION SCRIPT FOR students_db
+================================================================================
+
+USE students_db;
+
+-- 1. DEPARTMENTS TABLE
+-- Stores master information about university departments
+CREATE TABLE departments (
+    department_id INT PRIMARY KEY,
+    department_name VARCHAR(100) NOT NULL UNIQUE,
+    hod_name VARCHAR(100) NOT NULL
+);
+
+-- 2. COURSES TABLE
+-- Stores available academic courses offered by respective departments
+CREATE TABLE courses (
+    course_id INT PRIMARY KEY,
+    course_name VARCHAR(100) NOT NULL,
+    department_id INT NOT NULL,
+    credits INT NOT NULL CHECK (credits > 0),
+    FOREIGN KEY (department_id) REFERENCES departments(department_id)
+);
+
+-- 3. STUDENTS TABLE
+-- Stores comprehensive demographic, academic, and contact records for students
+CREATE TABLE students (
+    student_id INT PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    gender VARCHAR(10) NOT NULL,
+    date_of_birth DATE NOT NULL,
+    age INT NOT NULL,
+    email VARCHAR(100),
+    phone VARCHAR(20),
+    department_id INT NOT NULL,
+    admission_year INT NOT NULL,
+    city VARCHAR(50) NOT NULL,
+    marks INT,
+    attendance_percentage DECIMAL(5,2),
+    FOREIGN KEY (department_id) REFERENCES departments(department_id)
+);
+
+-- 4. ENROLLMENTS TABLE
+-- Junction table connecting students with courses they have registered for
+CREATE TABLE enrollments (
+    enrollment_id INT PRIMARY KEY,
+    student_id INT NOT NULL,
+    course_id INT NOT NULL,
+    enrollment_date DATE NOT NULL,
+    semester VARCHAR(20) NOT NULL,
+    grade VARCHAR(5),
+    FOREIGN KEY (student_id) REFERENCES students(student_id),
+    FOREIGN KEY (course_id) REFERENCES courses(course_id)
+);

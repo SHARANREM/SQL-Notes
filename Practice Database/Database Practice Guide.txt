@@ -1,0 +1,225 @@
+================================================================================
+STUDENTS_DB: PROGRESSIVE SQL PRACTICE GUIDE
+================================================================================
+A comprehensive, graded query curriculum designed to practice the complete 
+Chapter 11 Simple Queries syllabus on the students_db database.
+================================================================================
+
+--------------------------------------------------------------------------------
+LEVEL 1: BASIC PROJECTION & SELECTION
+--------------------------------------------------------------------------------
+Objective: Practice retrieving full tables, selected column subsets, and column aliases.
+
+1. Display all records and columns from the students table.
+   SQL: SELECT * FROM students;
+
+2. Display only the first name, last name, and city of all students.
+   SQL: SELECT first_name, last_name, city FROM students;
+
+3. Display each student's roll number, first name, and scored marks.
+   SQL: SELECT student_id, first_name, marks FROM students;
+
+4. Retrieve all available department names and their respective HODs.
+   SQL: SELECT department_name, hod_name FROM departments;
+
+5. List all courses along with their allocated credit points.
+   SQL: SELECT course_name, credits FROM courses;
+
+6. Display student first name and marks with custom column headers 'Student Name' and 'Score'.
+   SQL: SELECT first_name AS "Student Name", marks AS "Score" FROM students;
+
+7. Display distinct cities from which students have enrolled.
+   SQL: SELECT DISTINCT city FROM students;
+
+8. Display unique department IDs present in the students table.
+   SQL: SELECT DISTINCT department_id FROM students;
+
+
+--------------------------------------------------------------------------------
+LEVEL 2: RELATIONAL FILTERING & COMPARISON OPERATORS
+--------------------------------------------------------------------------------
+Objective: Filter numeric and string records using =, <>, !=, >, <, >=, <=.
+
+9. Find all students who scored strictly above 80 marks.
+   SQL: SELECT * FROM students WHERE marks > 80;
+
+10. Find all students who belong to the city of 'Chennai'.
+    SQL: SELECT first_name, last_name, city FROM students WHERE city = 'Chennai';
+
+11. List students whose age is 19 years old.
+    SQL: SELECT first_name, age, department_id FROM students WHERE age = 19;
+
+12. Find all students whose attendance is less than 75.00%.
+    SQL: SELECT first_name, attendance_percentage FROM students WHERE attendance_percentage < 75.00;
+
+13. Retrieve all students who do NOT live in 'Bangalore'.
+    SQL: SELECT first_name, city FROM students WHERE city <> 'Bangalore';
+
+14. Find all courses that offer strictly more than 3 credits.
+    SQL: SELECT course_name, credits FROM courses WHERE credits > 3;
+
+15. Find students who were admitted in or after the year 2022.
+    SQL: SELECT first_name, admission_year FROM students WHERE admission_year >= 2022;
+
+
+--------------------------------------------------------------------------------
+LEVEL 3: RANGE (BETWEEN) AND MEMBERSHIP (IN) OPERATORS
+--------------------------------------------------------------------------------
+Objective: Simplify compound queries using BETWEEN ... AND and the IN list operator.
+
+16. Find students whose marks are between 70 and 90 (inclusive).
+    SQL: SELECT first_name, marks FROM students WHERE marks BETWEEN 70 AND 90;
+
+17. Find students who were admitted between 2021 and 2022.
+    SQL: SELECT first_name, admission_year FROM students WHERE admission_year BETWEEN 2021 AND 2022;
+
+18. Find students who are from either 'Chennai', 'Bangalore', or 'Hyderabad'.
+    SQL: SELECT first_name, city FROM students WHERE city IN ('Chennai', 'Bangalore', 'Hyderabad');
+
+19. Retrieve students belonging to Department 1 (CS), Department 2 (DS), or Department 3 (IT).
+    SQL: SELECT first_name, department_id FROM students WHERE department_id IN (1, 2, 3);
+
+20. Find students who are NOT from 'Chennai', 'Mumbai', or 'Delhi'.
+    SQL: SELECT first_name, city FROM students WHERE city NOT IN ('Chennai', 'Mumbai', 'Delhi');
+
+21. Find students whose marks do NOT fall between 50 and 75.
+    SQL: SELECT first_name, marks FROM students WHERE marks NOT BETWEEN 50 AND 75;
+
+
+--------------------------------------------------------------------------------
+LEVEL 4: LOGICAL OPERATORS (AND, OR, NOT)
+--------------------------------------------------------------------------------
+Objective: Formulate compound conditions with logical operators and parentheses precedence.
+
+22. Find female students who scored more than 85 marks.
+    SQL: SELECT first_name, gender, marks FROM students WHERE gender = 'Female' AND marks > 85;
+
+23. Find students who belong to Department 1 AND are from 'Chennai'.
+    SQL: SELECT first_name, department_id, city FROM students WHERE department_id = 1 AND city = 'Chennai';
+
+24. Find students who are either from 'Madurai' OR scored marks above 90.
+    SQL: SELECT first_name, city, marks FROM students WHERE city = 'Madurai' OR marks > 90;
+
+25. Find students in Department 1 or 2 who have attendance greater than 90%.
+    SQL: SELECT first_name, department_id, attendance_percentage 
+         FROM students 
+         WHERE (department_id = 1 OR department_id = 2) AND attendance_percentage > 90.00;
+
+26. Find male students who are NOT 22 years old.
+    SQL: SELECT first_name, gender, age FROM students WHERE gender = 'Male' AND NOT (age = 22);
+
+
+--------------------------------------------------------------------------------
+LEVEL 5: PATTERN MATCHING WITH LIKE & WILDCARDS (%, _)
+--------------------------------------------------------------------------------
+Objective: Practice string matching using `%` (zero or more characters) and `_` (single character).
+
+27. Find all students whose first name begins with the letter 'A'.
+    SQL: SELECT first_name, last_name FROM students WHERE first_name LIKE 'A%';
+
+28. Find all students whose first name ends with the letter 'a'.
+    SQL: SELECT first_name FROM students WHERE first_name LIKE '%a';
+
+29. Find all students whose first name contains the substring 'an' anywhere.
+    SQL: SELECT first_name FROM students WHERE first_name LIKE '%an%';
+
+30. Find students whose first name has exactly 5 characters and begins with 'P'.
+    SQL: SELECT first_name FROM students WHERE first_name LIKE 'P____';
+
+31. Find students whose second letter of their first name is 'r'.
+    SQL: SELECT first_name FROM students WHERE first_name LIKE '_r%';
+
+32. Find students whose email address ends with '@univ.edu'.
+    SQL: SELECT first_name, email FROM students WHERE email LIKE '%@univ.edu';
+
+
+--------------------------------------------------------------------------------
+LEVEL 6: HANDLING UNKNOWN & MISSING VALUES (IS NULL / IS NOT NULL)
+--------------------------------------------------------------------------------
+Objective: Correctly evaluate 3-valued Boolean logic without invalid comparison (= NULL).
+
+33. Find all students whose email address has not been provided (is NULL).
+    SQL: SELECT student_id, first_name, city FROM students WHERE email IS NULL;
+
+34. Find all students whose phone number is missing.
+    SQL: SELECT student_id, first_name FROM students WHERE phone IS NULL;
+
+35. Retrieve all students whose marks and attendance are available (NOT NULL).
+    SQL: SELECT first_name, marks, attendance_percentage 
+         FROM students 
+         WHERE marks IS NOT NULL AND attendance_percentage IS NOT NULL;
+
+36. Find all course enrollments where the grade has not yet been assigned (grade IS NULL).
+    SQL: SELECT * FROM enrollments WHERE grade IS NULL;
+
+37. Find all students who have BOTH an email and a phone number on record.
+    SQL: SELECT first_name, email, phone FROM students WHERE email IS NOT NULL AND phone IS NOT NULL;
+
+
+--------------------------------------------------------------------------------
+LEVEL 7: RESULT ORDERING (ORDER BY ASC / DESC)
+--------------------------------------------------------------------------------
+Objective: Sort single and multi-column query outputs.
+
+38. Display all students sorted by marks in ascending order.
+    SQL: SELECT first_name, marks FROM students ORDER BY marks ASC;
+
+39. Display all students sorted by marks from highest to lowest (descending).
+    SQL: SELECT first_name, marks FROM students ORDER BY marks DESC;
+
+40. Display all students sorted alphabetically by city name.
+    SQL: SELECT first_name, city FROM students ORDER BY city ASC;
+
+41. Sort students primarily by city in ascending order, and secondarily by marks descending.
+    SQL: SELECT city, first_name, marks FROM students ORDER BY city ASC, marks DESC;
+
+42. List the top 5 highest-scoring students.
+    SQL: SELECT first_name, marks FROM students ORDER BY marks DESC LIMIT 5;
+
+
+--------------------------------------------------------------------------------
+LEVEL 8: SCALAR BUILT-IN FUNCTIONS
+--------------------------------------------------------------------------------
+Objective: Transform character, numeric, and temporal data in expressions.
+
+43. Display student first names in complete uppercase letters.
+    SQL: SELECT UPPER(first_name) AS uppercase_name FROM students;
+
+44. Calculate the length of each student's first name.
+    SQL: SELECT first_name, LENGTH(first_name) AS name_char_count FROM students;
+
+45. Concatenate first name and last name into a single full name string.
+    SQL: SELECT CONCAT(first_name, ' ', last_name) AS full_name FROM students;
+
+46. Round student attendance percentages to the nearest integer.
+    SQL: SELECT first_name, attendance_percentage, ROUND(attendance_percentage, 0) AS rounded_att FROM students;
+
+47. Extract the year and month of birth for each student.
+    SQL: SELECT first_name, YEAR(date_of_birth) AS birth_year, MONTH(date_of_birth) AS birth_month FROM students;
+
+48. Find all students born in the month of August (Month 8).
+    SQL: SELECT first_name, date_of_birth FROM students WHERE MONTH(date_of_birth) = 8;
+
+
+--------------------------------------------------------------------------------
+LEVEL 9: AGGREGATE FUNCTIONS (COUNT, SUM, AVG, MIN, MAX)
+--------------------------------------------------------------------------------
+Objective: Perform calculations across entire record sets.
+
+49. Count the total number of registered students in the university.
+    SQL: SELECT COUNT(*) AS total_students FROM students;
+
+50. Count the number of students who have a valid email on file.
+    SQL: SELECT COUNT(email) AS students_with_email FROM students;
+
+51. Calculate the average marks of all students.
+    SQL: SELECT AVG(marks) AS class_average_marks FROM students;
+
+52. Find the highest marks scored across the student body.
+    SQL: SELECT MAX(marks) AS highest_score FROM students;
+
+53. Find the lowest attendance percentage recorded.
+    SQL: SELECT MIN(attendance_percentage) AS lowest_attendance FROM students;
+
+54. Calculate the sum of all credits across all offered courses.
+    SQL: SELECT SUM(credits) AS total_university_credits FROM courses;

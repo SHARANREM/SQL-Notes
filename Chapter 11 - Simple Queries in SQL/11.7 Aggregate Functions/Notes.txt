@@ -1,0 +1,155 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.7: AGGREGATE FUNCTIONS IN SQL
+================================================================================
+
+1. WHAT ARE AGGREGATE FUNCTIONS?
+--------------------------------------------------------------------------------
+An Aggregate (or Group / Multi-Row) Function operates on a set or collection of 
+values across multiple rows of a column and calculates a single summary value.
+
+The 5 Standard SQL Aggregate Functions:
++------------+-----------------------------------------------------------------+
+| Function   | Purpose & Description                                           |
++------------+-----------------------------------------------------------------+
+| `COUNT()`  | Counts the number of rows or non-null values in a column.       |
+| `SUM()`    | Calculates the total sum of numeric values in a column.         |
+| `AVG()`    | Computes the arithmetic average of numeric values in a column.  |
+| `MIN()`    | Returns the minimum (smallest) value in a column.               |
+| `MAX()`    | Returns the maximum (largest) value in a column.                |
++------------+-----------------------------------------------------------------+
+
+
+2. SCALAR FUNCTIONS VS. AGGREGATE FUNCTIONS COMPARISON TABLE
+--------------------------------------------------------------------------------
++-------------------+----------------------------+-----------------------------+
+| Feature           | Scalar (Single-Row)        | Aggregate (Multi-Row)       |
++-------------------+----------------------------+-----------------------------+
+| Input Rows        | Operates on 1 row at a time| Operates on a set of rows   |
+| Output Rows       | Returns 1 output per row   | Returns 1 summary output    |
+| Example Functions | `UPPER()`, `ROUND()`, `NOW`| `COUNT()`, `SUM()`, `AVG()` |
+| NULL Handling     | Evaluates row-by-row       | Automatically ignores NULLs |
+| Used In           | `SELECT`, `WHERE`, `ORDER` | `SELECT`, `HAVING`          |
++-------------------+----------------------------+-----------------------------+
+
+
+3. HOW AGGREGATE FUNCTIONS HANDLE NULL VALUES
+--------------------------------------------------------------------------------
+- `SUM()`, `AVG()`, `MIN()`, and `MAX()` completely IGNORE `NULL` values.
+- `COUNT(column_name)` counts ONLY non-null values.
+- `COUNT(*)` counts ALL rows in the table, including rows with NULLs.
+
+Let us verify using our 10 Students dataset:
+Marks of 10 students: 85, 92, 76, 88, 67, 95, 58, 82, 70, NULL
+- Non-null scores count = 9
+- Total Sum of marks = 713
+- Average marks = 713 / 9 = 79.2222 (Divided by 9, NOT 10!).
+
+
+4. STUDENTS DATABASE EXAMPLES
+--------------------------------------------------------------------------------
+
+Example 1: COUNT(*) vs. COUNT(column)
+Query:
+SELECT 
+    COUNT(*) AS Total_Registered_Students,
+    COUNT(department) AS Students_With_Department,
+    COUNT(marks) AS Students_With_Marks
+FROM students;
+
+Expected Output 1:
++---------------------------+--------------------------+---------------------+
+| Total_Registered_Students | Students_With_Department | Students_With_Marks |
++---------------------------+--------------------------+---------------------+
+|                        10 |                        9 |                   9 |
++---------------------------+--------------------------+---------------------+
+(Student Meera has NULL in department and marks, so COUNT(col) is 9, but COUNT(*) is 10).
+
+--------------------------------------------------------------------------------
+
+Example 2: SUM() and AVG()
+Scenario: Calculate the total marks and class average of all students who took the exam.
+Query:
+SELECT 
+    SUM(marks) AS Total_Class_Marks, 
+    AVG(marks) AS Average_Class_Marks,
+    ROUND(AVG(marks), 2) AS Rounded_Average
+FROM students;
+
+Expected Output 2:
++-------------------+---------------------+-----------------+
+| Total_Class_Marks | Average_Class_Marks | Rounded_Average |
++-------------------+---------------------+-----------------+
+|               713 |             79.2222 |           79.22 |
++-------------------+---------------------+-----------------+
+
+--------------------------------------------------------------------------------
+
+Example 3: MIN() and MAX()
+Scenario: Find the highest score (topper) and lowest score in the class.
+Query:
+SELECT 
+    MAX(marks) AS Highest_Score,
+    MIN(marks) AS Lowest_Score,
+    MAX(dob) AS Youngest_Student_DOB,
+    MIN(dob) AS Oldest_Student_DOB
+FROM students;
+
+Expected Output 3:
++---------------+--------------+----------------------+--------------------+
+| Highest_Score | Lowest_Score | Youngest_Student_DOB | Oldest_Student_DOB |
++---------------+--------------+----------------------+--------------------+
+|            95 |           58 | 2007-08-04           | 2004-02-14         |
++---------------+--------------+----------------------+--------------------+
+
+--------------------------------------------------------------------------------
+
+Example 4: Aggregation with WHERE Filtering
+Scenario: Calculate summary statistics specifically for the Computer Science ('CS') department.
+Query:
+SELECT 
+    COUNT(*) AS CS_Student_Count,
+    MAX(marks) AS CS_Top_Score,
+    MIN(marks) AS CS_Min_Score,
+    AVG(marks) AS CS_Average_Marks
+FROM students
+WHERE department = 'CS';
+
+Expected Output 4:
++------------------+--------------+--------------+------------------+
+| CS_Student_Count | CS_Top_Score | CS_Min_Score | CS_Average_Marks |
++------------------+--------------+--------------+------------------+
+|                3 |           85 |           58 |          73.0000 |
++------------------+--------------+--------------+------------------+
+(Scores for Arun: 85, Rahul: 76, Vikram: 58 -> Average: 219/3 = 73).
+
+
+5. PRACTICE QUESTIONS FOR STUDENTS
+--------------------------------------------------------------------------------
+Beginner:
+1. Write an SQL query to display the total number of students in the table.
+   Answer: `SELECT COUNT(*) FROM students;`
+
+2. Write a query to find the maximum marks scored in the Data Science ('DS') department.
+   Answer: `SELECT MAX(marks) FROM students WHERE department = 'DS';`
+
+Intermediate:
+3. Write a query to find the average age of all students residing in Chennai.
+   Answer: `SELECT AVG(age) FROM students WHERE city = 'Chennai';`
+
+4. Write a query to count how many distinct departments exist in the students table.
+   Answer: `SELECT COUNT(DISTINCT department) FROM students;`
+
+Application / Exam:
+5. Why does `AVG(marks)` return 79.22 instead of 71.3 in our sample dataset?
+   Answer: `AVG()` automatically ignores NULL values and divides the total sum 
+   (713) by the count of non-null records (9), rather than total rows (10).
+
+
+6. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- Aggregate functions reduce multiple rows into a single scalar value.
+- `COUNT(*)` counts all rows including NULLs; `COUNT(column)` ignores NULLs.
+- `SUM`, `AVG`, `MIN`, and `MAX` automatically ignore NULL values.
+- You CANNOT use aggregate functions directly in a `WHERE` clause 
+  (e.g., `WHERE marks > AVG(marks)` is invalid; requires a subquery or `HAVING`).

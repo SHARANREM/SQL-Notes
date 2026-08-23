@@ -1,0 +1,41 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.4: THE STANDARD STUDENTS SAMPLE DATABASE (SETUP QUERIES)
+================================================================================
+
+-- Copy and execute these SQL commands in MySQL CLI or MySQL Workbench to setup 
+-- the complete database and sample dataset used across all lessons.
+
+-- 1. Create and Select Database
+CREATE DATABASE IF NOT EXISTS students_db;
+USE students_db;
+
+-- 2. Drop existing table if already present to ensure clean state
+DROP TABLE IF EXISTS students;
+
+-- 3. Create the students table
+CREATE TABLE students (
+    student_id INT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    age INT,
+    department VARCHAR(30),
+    marks INT,
+    city VARCHAR(50),
+    dob DATE
+);
+
+-- 4. Insert all sample records
+INSERT INTO students (student_id, name, age, department, marks, city, dob) VALUES
+(101, 'Arun',    20, 'CS',   85,   'Chennai',    '2006-03-15'),
+(102, 'Priya',   21, 'DS',   92,   'Chennai',    '2005-07-22'),
+(103, 'Rahul',   19, 'CS',   76,   'Bangalore',  '2007-01-10'),
+(104, 'Divya',   20, 'IT',   88,   'Chennai',    '2006-11-05'),
+(105, 'Karthik', 22, 'DS',   67,   'Madurai',    '2004-09-18'),
+(106, 'Sneha',   20, 'IT',   95,   'Bangalore',  '2006-05-30'),
+(107, 'Vikram',  21, 'CS',   58,   'Coimbatore', '2005-12-12'),
+(108, 'Ananya',  19, 'DS',   82,   'Madurai',    '2007-08-04'),
+(109, 'Rajesh',  22, 'IT',   70,   'Salem',      '2004-02-14'),
+(110, 'Meera',   20, NULL,   NULL, 'Chennai',    '2006-10-25');
+
+-- 5. Verification Query
+SELECT * FROM students;

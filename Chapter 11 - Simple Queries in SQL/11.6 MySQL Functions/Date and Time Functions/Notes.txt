@@ -1,0 +1,93 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.6.3: MYSQL DATE AND TIME FUNCTIONS
+================================================================================
+
+1. WHAT ARE DATE AND TIME FUNCTIONS?
+--------------------------------------------------------------------------------
+Date and Time functions are built-in SQL functions used to retrieve the current 
+system date/time, extract individual parts (year, month, day, dayname), format 
+dates, and perform date arithmetic.
+
+
+2. COMMONLY USED MYSQL DATE AND TIME FUNCTIONS
+--------------------------------------------------------------------------------
++--------------------+---------------------------------------+-----------------+
+| Function & Syntax  | Purpose                               | Example Output  |
++--------------------+---------------------------------------+-----------------+
+| `CURDATE()`        | Returns current system date           | '2026-08-22'    |
+| (or `CURRENT_DATE`)| in 'YYYY-MM-DD' format.               |                 |
+| `NOW()`            | Returns current date and time         | '2026-08-22     |
+| (or `CURRENT_TIME`)| in 'YYYY-MM-DD HH:MM:SS' format.      |  18:45:00'      |
+| `YEAR(date)`       | Extracts 4-digit year component.      | `YEAR('2006-03-15')` -> 2006
+| `MONTH(date)`      | Extracts month number (1 to 12).      | `MONTH('2006-03-15')` -> 3
+| `MONTHNAME(date)`  | Returns full month name string.       | `MONTHNAME('2006-03-15')` -> 'March'
+| `DAY(date)`        | Extracts day of the month (1 to 31).  | `DAY('2006-03-15')` -> 15
+| (or `DAYOFMONTH`)  |                                       |                 |
+| `DAYNAME(date)`    | Returns day of the week name.         | `DAYNAME('2006-03-15')` -> 'Wednesday'
++--------------------+---------------------------------------+-----------------+
+
+
+3. STUDENTS DATABASE EXAMPLES
+--------------------------------------------------------------------------------
+
+Example 1: Extracting Components from Date of Birth (`dob`)
+Scenario: Extract the birth year, birth month name, and day of week for all students.
+Query:
+SELECT 
+    name,
+    dob,
+    YEAR(dob) AS Birth_Year,
+    MONTHNAME(dob) AS Birth_Month,
+    DAY(dob) AS Birth_Day,
+    DAYNAME(dob) AS Day_of_Week
+FROM students;
+
+Expected Output 1:
++---------+------------+------------+-------------+-----------+-------------+
+| name    | dob        | Birth_Year | Birth_Month | Birth_Day | Day_of_Week |
++---------+------------+------------+-------------+-----------+-------------+
+| Arun    | 2006-03-15 |       2006 | March       |        15 | Wednesday   |
+| Priya   | 2005-07-22 |       2005 | July        |        22 | Friday      |
+| Rahul   | 2007-01-10 |       2007 | January     |        10 | Wednesday   |
+| Divya   | 2006-11-05 |       2006 | November    |         5 | Sunday      |
+| Karthik | 2004-09-18 |       2004 | September   |        18 | Saturday    |
+| Sneha   | 2006-05-30 |       2006 | May         |        30 | Tuesday     |
+| Vikram  | 2005-12-12 |       2005 | December    |        12 | Tuesday     |
+| Ananya  | 2007-08-04 |       2007 | August      |         4 | Saturday    |
+| Rajesh  | 2004-02-14 |       2004 | February    |        14 | Saturday    |
+| Meera   | 2006-10-25 |       2006 | October     |        25 | Wednesday   |
++---------+------------+------------+-------------+-----------+-------------+
+
+--------------------------------------------------------------------------------
+
+Example 2: Filtering by Date Function
+Scenario: Find all students who were born in the year 2006.
+Query:
+SELECT name, department, dob
+FROM students
+WHERE YEAR(dob) = 2006;
+
+Expected Output 2:
++-------+------------+------------+
+| name  | department | dob        |
++-------+------------+------------+
+| Arun  | CS         | 2006-03-15 |
+| Divya | IT         | 2006-11-05 |
+| Sneha | IT         | 2006-05-30 |
+| Meera | NULL       | 2006-10-25 |
++-------+------------+------------+
+
+
+4. REAL-LIFE USAGE
+--------------------------------------------------------------------------------
+- Birthday Reminders: `SELECT name FROM employees WHERE MONTH(dob) = MONTH(CURDATE()) AND DAY(dob) = DAY(CURDATE());`
+- Age Calculation: `SELECT name, TIMESTAMPDIFF(YEAR, dob, CURDATE()) AS Exact_Age FROM students;`
+
+
+5. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- MySQL stores dates in the standard format `YYYY-MM-DD`.
+- `CURDATE()` returns today's date based on server system clock.
+- `YEAR()`, `MONTH()`, and `DAY()` return integers.
+- `MONTHNAME()` and `DAYNAME()` return readable strings ('January', 'Monday').

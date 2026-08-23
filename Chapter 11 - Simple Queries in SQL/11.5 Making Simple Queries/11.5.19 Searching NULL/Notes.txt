@@ -1,0 +1,92 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.5.19: SEARCHING FOR NULL (IS NULL AND IS NOT NULL)
+================================================================================
+
+1. WHAT IS IT?
+--------------------------------------------------------------------------------
+`IS NULL` and `IS NOT NULL` are dedicated special operators used in the `WHERE` 
+clause to test whether a column contains a missing (NULL) or present (non-NULL) value.
+
+
+2. WHY CANNOT WE USE `= NULL` OR `!= NULL`?
+--------------------------------------------------------------------------------
+In SQL three-valued logic (3VL):
+- `NULL` represents an "unknown" value.
+- Comparing anything to unknown produces unknown:
+  `marks = NULL` -> UNKNOWN (Evaluates to False for row selection).
+  `marks != NULL` -> UNKNOWN (Evaluates to False for row selection).
+- Therefore, `WHERE column = NULL` will ALWAYS return 0 rows!
+- SQL provides `IS NULL` and `IS NOT NULL` specifically to solve this.
+
+
+3. SYNTAX
+--------------------------------------------------------------------------------
+-- Testing for missing values:
+SELECT column1, column2
+FROM table_name
+WHERE column_name IS NULL;
+
+-- Testing for existing/known values:
+SELECT column1, column2
+FROM table_name
+WHERE column_name IS NOT NULL;
+
+
+4. STUDENTS DATABASE EXAMPLES
+--------------------------------------------------------------------------------
+
+Example 1: Finding Records with NULL
+Scenario: Find all students who have not been assigned to any department (department is NULL).
+Query:
+SELECT student_id, name, city
+FROM students
+WHERE department IS NULL;
+
+Expected Output 1:
++------------+-------+---------+
+| student_id | name  | city    |
++------------+-------+---------+
+| 110        | Meera | Chennai |
++------------+-------+---------+
+
+--------------------------------------------------------------------------------
+
+Example 2: Finding Records with NOT NULL
+Scenario: Find all students who have valid, recorded marks.
+Query:
+SELECT student_id, name, marks
+FROM students
+WHERE marks IS NOT NULL;
+
+Expected Output 2:
++------------+---------+-------+
+| student_id | name    | marks |
++------------+---------+-------+
+| 101        | Arun    |    85 |
+| 102        | Priya   |    92 |
+| 103        | Rahul   |    76 |
+| 104        | Divya   |    88 |
+| 105        | Karthik |    67 |
+| 106        | Sneha   |    95 |
+| 107        | Vikram  |    58 |
+| 108        | Ananya  |    82 |
+| 109        | Rajesh  |    70 |
++------------+---------+-------+
+(Meera is excluded because her marks are NULL).
+
+
+5. COMMON BEGINNER MISTAKE
+--------------------------------------------------------------------------------
+WRONG:
+SELECT * FROM students WHERE marks = NULL;     -- 0 rows returned (INCORRECT)
+
+CORRECT:
+SELECT * FROM students WHERE marks IS NULL;    -- Returns Meera (CORRECT)
+
+
+6. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- Never use `= NULL` or `<> NULL`.
+- Always use `IS NULL` to check for missing values.
+- Always use `IS NOT NULL` to ensure a field contains valid data.

@@ -1,0 +1,63 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.1: INTRODUCTION TO SQL QUERIES
+================================================================================
+
+1. WHAT IS AN SQL QUERY?
+--------------------------------------------------------------------------------
+An SQL query is a formal request or instruction sent to a relational database 
+system (such as MySQL) to retrieve, filter, calculate, format, or manipulate 
+stored data.
+
+Example of a Simple Query:
+SELECT name, marks 
+FROM students 
+WHERE marks > 80;
+
+Meaning in Plain English:
+"From the students table, show me the name and marks of all students who scored 
+more than 80 marks."
+
+
+2. WHAT HAPPENS INTERNALLY WHEN A QUERY IS EXECUTED?
+--------------------------------------------------------------------------------
+When you submit a query, MySQL processes it in several internal phases:
+
+  1. Client sends query string to MySQL Server via port 3306.
+  2. Parsing & Syntax Checking: Server verifies keywords, commas, and spelling.
+  3. Semantic Verification: Server verifies if tables (`students`) and columns 
+     (`name`, `marks`) actually exist and if the user has permission to read them.
+  4. Query Optimization: The optimizer chooses the fastest execution plan (e.g., 
+     using indexes vs. scanning full table).
+  5. Storage Engine Execution: InnoDB engine reads data pages from memory/disk.
+  6. Projection & Filtering: Rows matching the WHERE condition are filtered, and 
+     requested columns are extracted.
+  7. Formatted Result Set: The tabular result is returned to the user's client.
+
+
+3. WHY ARE QUERIES IMPORTANT?
+--------------------------------------------------------------------------------
+- In modern software applications, 80% to 90% of all database interactions are 
+  READ queries (`SELECT`).
+- Queries allow instant retrieval of precise subsets of data from tables with 
+  millions of rows.
+- Queries enable dynamic search filters, report generation, analytics dashboards, 
+  and decision support systems.
+
+
+4. BASIC STRUCTURE OF AN SQL SELECT QUERY
+--------------------------------------------------------------------------------
+A standard query consists of structured clauses:
+
+SELECT   column1, column2, ...   <-- WHAT columns to display (Projection)
+FROM     table_name              <-- WHERE to fetch data from
+WHERE    condition               <-- WHICH rows to filter (Selection)
+ORDER BY column_name ASC/DESC;   <-- HOW to sort the output
+
+
+5. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- A query is a declarative request asking the database for specific data.
+- The `SELECT` statement is the core command for querying.
+- Query execution involves parsing, semantic validation, optimization, and disk read.
+- SQL queries do not alter data in the database unless DML commands are used.

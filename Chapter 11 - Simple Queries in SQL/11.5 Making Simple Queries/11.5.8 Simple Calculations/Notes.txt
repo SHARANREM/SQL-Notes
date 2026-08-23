@@ -1,0 +1,84 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.5.8: HOW TO PERFORM SIMPLE CALCULATIONS
+================================================================================
+
+1. WHAT IS IT?
+--------------------------------------------------------------------------------
+In SQL, you can use the `SELECT` statement as a calculator to evaluate mathematical 
+expressions, perform arithmetic on numbers, and compute values without referencing 
+any table, or by referencing a special dummy table.
+
+Standard Arithmetic Operators:
++----------+----------------+----------------+----------------+
+| Operator | Description    | Example Query  | Result         |
++----------+----------------+----------------+----------------+
+| +        | Addition       | `SELECT 25 + 5;` | 30           |
+| -        | Subtraction    | `SELECT 100 - 35;` | 65         |
+| *        | Multiplication | `SELECT 12 * 8;` | 96           |
+| /        | Division       | `SELECT 100 / 4;` | 25.0000     |
+| % or MOD | Modulo (Rem)   | `SELECT 17 % 5;` | 2            |
++----------+----------------+----------------+----------------+
+
+
+2. WHY DO WE USE IT?
+--------------------------------------------------------------------------------
+- Quick evaluation of math expressions directly inside database client.
+- Testing expressions before embedding them into complex table queries.
+- Calculating discounts, interest, taxes, and unit conversions dynamically.
+
+
+3. SYNTAX
+--------------------------------------------------------------------------------
+SELECT arithmetic_expression;
+
+-- Or in standard SQL with dummy table DUAL:
+SELECT arithmetic_expression FROM DUAL;
+
+
+4. STUDENTS DATABASE & GENERAL EXAMPLES
+--------------------------------------------------------------------------------
+Example 1: Basic Arithmetic
+SELECT 50 + 25 * 2;
+
+Example 2: Multiple Calculations
+SELECT 100 + 20 AS Total, 100 * 0.18 AS GST, 100 / 3 AS Division_Test;
+
+
+5. EXPLAINING THE EXAMPLE LINE-BY-LINE
+--------------------------------------------------------------------------------
+- `SELECT 50 + 25 * 2;`
+  Following standard mathematical operator precedence, multiplication (`*`) is 
+  performed before addition (`+`):
+  `25 * 2 = 50`, then `50 + 50 = 100`.
+
+
+6. EXPECTED RESULT
+--------------------------------------------------------------------------------
+Example 1 Result:
++---------------+
+| 50 + 25 * 2   |
++---------------+
+|           100 |
++---------------+
+
+Example 2 Result:
++-------+-------+---------------+
+| Total | GST   | Division_Test |
++-------+-------+---------------+
+|   120 | 18.00 |       33.3333 |
++-------+-------+---------------+
+
+
+7. REAL-LIFE USAGE
+--------------------------------------------------------------------------------
+A billing system queries `SELECT 5000 * 0.18 AS tax_amount;` to calculate GST 
+payable on a flat registration fee.
+
+
+8. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- In MySQL, the `FROM` clause is optional when calculating constant expressions.
+- Division by zero in MySQL evaluates safely to `NULL` (without crashing).
+  Example: `SELECT 100 / 0;` returns `NULL`.
+- Operator precedence: `*` and `/` have higher priority than `+` and `-`.

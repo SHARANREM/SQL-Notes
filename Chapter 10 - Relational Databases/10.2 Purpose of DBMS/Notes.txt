@@ -1,0 +1,99 @@
+================================================================================
+CHAPTER 10: RELATIONAL DATABASES
+TOPIC 10.2: PURPOSE OF DATABASE MANAGEMENT SYSTEMS (DBMS)
+================================================================================
+
+1. WHAT IS A DBMS?
+--------------------------------------------------------------------------------
+A Database Management System (DBMS) is specialized system software that enables 
+users and applications to define, create, maintain, query, and control access 
+to a database.
+
+Examples of Popular DBMS / RDBMS:
+- MySQL
+- PostgreSQL
+- Oracle Database
+- Microsoft SQL Server
+- SQLite
+
+
+2. WHY DO WE NEED A DBMS? (THE FILE SYSTEM PROBLEM)
+--------------------------------------------------------------------------------
+Before DBMS, organizations stored data in flat operating system files (e.g., 
+spreadsheets, text files, custom binary files). As data grew, file-based systems 
+created severe bottlenecks.
+
+Problems of Traditional File-Based Systems:
+1. Data Redundancy:
+   The same data is duplicated across multiple files. For example, a student's 
+   address might be stored in both the Library file and the Hostel file.
+2. Data Inconsistency:
+   When duplicated data is updated in one file but forgotten in another, the 
+   records disagree, creating conflicting information.
+3. Difficulty in Accessing Data:
+   Retrieving ad-hoc information (e.g., "Find all 3rd-year CS students with 
+   marks > 80 from Chennai") requires writing a custom program from scratch.
+4. Data Isolation & Formatting Incompatibility:
+   Data scattered across different files with different formats makes writing 
+   cross-file reporting programs extremely tedious.
+5. Integrity Problems:
+   Enforcing business rules (e.g., "Marks must be between 0 and 100", "Age must 
+   be positive") must be coded manually into every individual application.
+6. Atomicity Problems:
+   If a system crashes midway during a fund transfer, money might be deducted 
+   from Account A but never credited to Account B.
+7. Concurrent Access Anomalies:
+   When two users attempt to update the same file at the same millisecond, data 
+   can be overwritten and lost.
+8. Security & Authorization Issues:
+   File systems grant permissions at file level, making it difficult to allow a 
+   clerk to view student names while hiding their fee or grade details.
+
+
+3. FILE SYSTEM VS. DBMS COMPARISON TABLE
+--------------------------------------------------------------------------------
++-----------------------+--------------------------+---------------------------+
+| Feature               | Traditional File System  | DBMS                      |
++-----------------------+--------------------------+---------------------------+
+| Data Redundancy       | High (duplicated files)  | Minimized & controlled    |
+| Data Consistency      | Low (risk of mismatch)   | High (centralized update) |
+| Data Retrieval        | Slow, custom code needed | Fast using SQL queries    |
+| Data Sharing          | Difficult across users   | Built-in concurrent access|
+| Data Integrity        | Manual code enforcement  | Constraints & rules       |
+| Security & Roles      | Basic OS file level only | Granular column/row roles |
+| Crash Recovery        | Difficult, manual repair | Automated rollback/logs   |
+| Multi-user Concurrency| High risk of data loss   | Handled by locking & ACID |
++-----------------------+--------------------------+---------------------------+
+
+
+4. CORE PURPOSES & ADVANTAGES OF A DBMS
+--------------------------------------------------------------------------------
+- Centralized Data Management: Single source of truth for the entire organization.
+- Controlled Data Redundancy: Reduces duplicate storage and avoids inconsistency.
+- Data Independence: Separation of logical structure from physical disk storage.
+- High Security: User authentication, roles, privileges, and encryption.
+- Backup and Recovery: Automated snapshots and recovery mechanisms.
+- Transaction Support (ACID Properties):
+  * Atomicity: All operations in a transaction succeed, or all fail.
+  * Consistency: Data moves only from one valid state to another.
+  * Isolation: Concurrent transactions do not interfere with one another.
+  * Durability: Committed changes survive system crashes.
+
+
+5. REAL-LIFE ANALOGY
+--------------------------------------------------------------------------------
+Imagine a hospital:
+- File System: Doctor notes on paper folders, pharmacy in an Excel sheet, billing 
+  in a ledger book. If a patient changes phone number, only the billing ledger 
+  gets updated. Pharmacy gives medicine to wrong contact.
+- DBMS: A single centralized database. Doctor, pharmacist, and cashier all query 
+  the same database. An address update instantly reflects everywhere.
+
+
+6. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- DBMS is software that bridges the database and the end user / applications.
+- File systems suffer from redundancy, inconsistency, poor security, and lack 
+  of concurrency.
+- DBMS ensures data integrity, fast querying via SQL, security, and recovery.
+- ACID properties guarantee reliable database transactions.

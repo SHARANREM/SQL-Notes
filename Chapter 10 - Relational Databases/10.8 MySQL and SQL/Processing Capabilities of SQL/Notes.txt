@@ -1,0 +1,64 @@
+================================================================================
+CHAPTER 10: RELATIONAL DATABASES
+TOPIC 10.8.1: PROCESSING CAPABILITIES OF SQL
+================================================================================
+
+1. WHAT IS SQL?
+--------------------------------------------------------------------------------
+SQL stands for Structured Query Language. It is a declarative, non-procedural 
+language designed specifically for communicating with Relational Database 
+Management Systems.
+- Declarative / Non-Procedural: You tell the database WHAT data you want, not 
+  HOW to retrieve it step-by-step. The database engine calculates the optimal 
+  retrieval algorithm.
+
+
+2. MAJOR PROCESSING CAPABILITIES OF SQL
+--------------------------------------------------------------------------------
+SQL is a comprehensive language that covers all aspects of database operations:
+
++----------------------------+-------------------------------------------------+
+| SQL Capability             | Description & Sample SQL                        |
++----------------------------+-------------------------------------------------+
+| 1. Data Definition (DDL)   | Creating, modifying, and deleting database      |
+|                            | structures (databases, tables, views, indexes). |
+|                            | E.g.: `CREATE TABLE students (...)`             |
+| 2. Data Manipulation (DML) | Inserting new rows, updating existing values,   |
+|                            | and deleting unwanted records.                  |
+|                            | E.g.: `INSERT INTO students VALUES (...)`       |
+| 3. Data Querying (DQL)     | Retrieving, filtering, and projecting records.  |
+|                            | E.g.: `SELECT name, marks FROM students`        |
+| 4. Data Control (DCL)      | Granting and revoking user privileges/security. |
+|                            | E.g.: `GRANT SELECT ON students TO 'teacher'`   |
+| 5. Transaction Control(TCL)| Managing transaction boundaries (save/undo).    |
+|                            | E.g.: `COMMIT;`, `ROLLBACK;`                    |
+| 6. Data Filtering & Sort   | Applying logical conditions and ordering.       |
+|                            | E.g.: `WHERE marks > 80 ORDER BY name ASC`      |
+| 7. Scalar & Math Functions | Transforming text, numbers, and dates.          |
+|                            | E.g.: `UPPER(name)`, `ROUND(marks, 1)`          |
+| 8. Aggregation & Grouping  | Calculating summary statistics over row sets.   |
+|                            | E.g.: `AVG(marks)`, `COUNT(*)`, `MAX(marks)`    |
+| 9. View & Schema Creation  | Defining virtual tables for security/simplicity.|
+|                            | E.g.: `CREATE VIEW topper_students AS ...`      |
++----------------------------+-------------------------------------------------+
+
+
+3. REAL-WORLD DEMONSTRATION OF SQL CAPABILITIES
+--------------------------------------------------------------------------------
+Scenario: Managing College Admissions in a Database
+1. DDL: Create the schema to hold applicant information.
+2. DML: Insert applications received via the online admission portal.
+3. DQL: Query the top 100 students ranked by merit marks.
+4. Calculations & Functions: Standardize student names to uppercase and calculate 
+   scholarship discounts.
+5. Aggregation: Compute the average cutoff marks for the Computer Science department.
+6. TCL: Commit the finalized admission batch securely.
+
+
+4. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- SQL is declarative: users specify what data is needed, not the procedural steps.
+- SQL handles definition (DDL), manipulation (DML), querying (DQL), security (DCL), 
+  and transaction control (TCL).
+- SQL provides rich built-in functions for arithmetic, string manipulation, date 
+  processing, and aggregate statistics.

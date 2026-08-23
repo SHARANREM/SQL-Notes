@@ -1,0 +1,85 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.3: SQL COMMAND SYNTAX
+================================================================================
+
+1. STRUCTURE OF AN SQL COMMAND
+--------------------------------------------------------------------------------
+An SQL statement is composed of several fundamental building blocks:
+
++-------------------+--------------------------------+-------------------------+
+| Element           | Description                    | Example in Statement    |
++-------------------+--------------------------------+-------------------------+
+| Keywords / Reserved| Predefined words with special | `SELECT`, `FROM`,       |
+| Words             | meaning to the SQL engine.     | `WHERE`, `ORDER BY`     |
+| Identifiers       | User-defined names of databases| `students_db`,          |
+|                   | tables, columns, aliases.      | `students`, `marks`     |
+| Literals          | Constant fixed values.         | `'Chennai'`, `80`, `5`  |
+| Operators         | Symbols for comparison, math,  | `=`, `>`, `+`, `AND`    |
+|                   | or logic.                      |                         |
+| Clauses           | Syntactic sections of a command| `WHERE marks > 80`      |
+| Expressions       | Formulas returning a value.    | `marks + 5`             |
+| Semicolon (;)     | Statement terminator in CLI.   | `;` at end of query     |
++-------------------+--------------------------------+-------------------------+
+
+
+2. ANATOMY OF A COMPLETE SQL STATEMENT
+--------------------------------------------------------------------------------
+Let us dissect a query:
+
+SELECT   name, marks + 5 AS Grace_Marks       <-- SELECT Clause & Expression
+FROM     students                             <-- FROM Clause
+WHERE    department = 'CS' AND marks >= 75    <-- WHERE Clause with Condition
+ORDER BY marks DESC;                          <-- ORDER BY Clause & Semicolon
+
+- `SELECT`, `AS`, `FROM`, `WHERE`, `AND`, `ORDER BY`, `DESC` -> Keywords
+- `students` -> Table Identifier
+- `name`, `marks`, `department` -> Column Identifiers
+- `'CS'` -> String Literal
+- `75`, `5` -> Numeric Literals
+- `+` -> Arithmetic Operator
+- `=`, `>=` -> Relational Operators
+- `AND` -> Logical Operator
+- `Grace_Marks` -> Column Alias Identifier
+
+
+3. CASE SENSITIVITY RULES IN SQL & MYSQL
+--------------------------------------------------------------------------------
+1. SQL Keywords:
+   Case-insensitive. `SELECT`, `select`, and `Select` are all identical.
+   Convention: Write SQL keywords in UPPERCASE for readability.
+2. Column Names:
+   Case-insensitive in MySQL on all platforms. (`name` = `NAME` = `Name`).
+3. Table Names:
+   - On Windows: Case-insensitive.
+   - On Linux / Unix: Case-sensitive by default (because tables are stored as 
+     OS files on disk).
+   Convention: Use lowercase names with underscores (e.g., `students`, `departments`).
+4. String Values (Data):
+   By default in MySQL (with standard collations like `utf8mb4_general_ci`), 
+   string comparisons are case-insensitive. `'Chennai'` matches `'chennai'`.
+
+
+4. FREE-FORMAT AND WHITESPACE RULES
+--------------------------------------------------------------------------------
+- SQL is free-format. You can write a query on a single line or split it across 
+  multiple lines with spaces and tabs.
+- Spreading clauses across multiple indented lines makes complex queries much 
+  easier to read and debug.
+
+Single Line (Valid but hard to read):
+SELECT name, marks FROM students WHERE marks > 80 ORDER BY marks DESC;
+
+Multi-Line Formatted (Recommended Best Practice):
+SELECT name, marks
+FROM students
+WHERE marks > 80
+ORDER BY marks DESC;
+
+
+5. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- Commands terminate with a semicolon (`;`) in CLI environments.
+- Write SQL keywords in UPPERCASE to maintain standard coding style.
+- Break queries across multiple lines for clarity.
+- Reserved words cannot be used as table/column names unless enclosed in backticks (` `).

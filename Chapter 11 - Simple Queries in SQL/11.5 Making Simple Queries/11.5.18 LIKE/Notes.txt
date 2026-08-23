@@ -1,0 +1,136 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.5.18: CONDITION BASED ON PATTERN MATCHES (LIKE OPERATOR)
+================================================================================
+
+1. WHAT IS THE LIKE OPERATOR?
+--------------------------------------------------------------------------------
+The `LIKE` operator is used in a `WHERE` clause to perform wildcard pattern 
+matching on character and string columns.
+
+Wildcard Characters in MySQL:
++----------+-----------------------------+-------------------------------------+
+| Wildcard | Meaning                     | Sample Pattern & Matching Examples  |
++----------+-----------------------------+-------------------------------------+
+| %        | Matches ZERO, ONE, or MANY  | `LIKE 'A%'` -> Matches 'Arun', 'Ananya'|
+|          | characters of any type.     | `LIKE '%a'` -> Ends with 'a' (Priya)|
+|          |                             | `LIKE '%ar%'` -> Contains 'ar'      |
+| _        | Matches EXACTLY ONE single  | `LIKE '_a%'` -> 2nd char is 'a'     |
+|          | character.                  | `LIKE '___'` -> Exactly 3 chars     |
++----------+-----------------------------+-------------------------------------+
+
+
+2. WHY DO WE USE IT?
+--------------------------------------------------------------------------------
+Exact match (`=`) only works when the exact full string is known.
+`LIKE` enables flexible search bars (e.g., "Find all students whose names start with 'A'" 
+or "Find all users whose email ends in '@gmail.com'").
+
+
+3. SYNTAX
+--------------------------------------------------------------------------------
+SELECT column1, column2
+FROM table_name
+WHERE column_name LIKE 'pattern';
+
+-- Negation (Does NOT match pattern):
+SELECT column1, column2
+FROM table_name
+WHERE column_name NOT LIKE 'pattern';
+
+
+4. STUDENTS DATABASE EXAMPLES
+--------------------------------------------------------------------------------
+
+Example 1: Starting with a Specific Letter (`A%`)
+Scenario: Find all students whose name begins with the letter 'A'.
+Query:
+SELECT student_id, name, department
+FROM students
+WHERE name LIKE 'A%';
+
+Expected Output 1:
++------------+--------+------------+
+| student_id | name   | department |
++------------+--------+------------+
+| 101        | Arun   | CS         |
+| 108        | Ananya | DS         |
++------------+--------+------------+
+
+--------------------------------------------------------------------------------
+
+Example 2: Ending with a Specific Letter (`%a`)
+Scenario: Find all students whose name ends with 'a'.
+Query:
+SELECT student_id, name, city
+FROM students
+WHERE name LIKE '%a';
+
+Expected Output 2:
++------------+--------+-----------+
+| student_id | name   | city      |
++------------+--------+-----------+
+| 102        | Priya  | Chennai   |
+| 104        | Divya  | Chennai   |
+| 106        | Sneha  | Bangalore |
+| 108        | Ananya | Madurai   |
+| 110        | Meera  | Chennai   |
++------------+--------+-----------+
+
+--------------------------------------------------------------------------------
+
+Example 3: Containing a Substring (`%ar%`)
+Scenario: Find students whose name contains the substring 'ar' anywhere.
+Query:
+SELECT name, department
+FROM students
+WHERE name LIKE '%ar%';
+
+Expected Output 3:
++---------+------------+
+| name    | department |
++---------+------------+
+| Arun    | CS         |
+| Karthik | DS         |
++---------+------------+
+
+--------------------------------------------------------------------------------
+
+Example 4: Fixed Length Using Underscore (`____`)
+Scenario: Find all students whose name has EXACTLY 4 characters.
+Query:
+SELECT name, city
+FROM students
+WHERE name LIKE '____';
+
+Expected Output 4:
++------+---------+
+| name | city    |
++------+---------+
+| Arun | Chennai |
++------+---------+
+
+--------------------------------------------------------------------------------
+
+Example 5: Specific Character Position (`_r%`)
+Scenario: Find students where the SECOND letter of the name is 'r'.
+Query:
+SELECT name, department
+FROM students
+WHERE name LIKE '_r%';
+
+Expected Output 5:
++-------+------------+
+| name  | department |
++-------+------------+
+| Arun  | CS         |
+| Priya | DS         |
++-------+------------+
+
+
+5. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- `%` matches any number of characters (0, 1, 2, ...).
+- `_` (underscore) matches exactly 1 single character.
+- In MySQL (default collation), `LIKE` is case-insensitive: `'a%'` matches `'Arun'`.
+- Use `ESCAPE` keyword if you need to search for literal `%` or `_` symbols.

@@ -1,0 +1,98 @@
+================================================================================
+CHAPTER 10: RELATIONAL DATABASES
+TOPIC 10.3: RELATIONAL DATABASE MODEL
+================================================================================
+
+1. WHAT IS THE RELATIONAL MODEL?
+--------------------------------------------------------------------------------
+The Relational Database Model organizes data into one or more two-dimensional 
+tables (formally called "relations"). It was proposed by Dr. Edgar F. Codd 
+(an IBM researcher) in 1970 and has become the primary model for commercial 
+database systems worldwide.
+
+Key Concepts:
+- Data is represented as a collection of Tables (Relations).
+- Each Table has a unique name in the database.
+- Each Row represents a record (an entity instance).
+- Each Column represents an attribute (a property of that entity).
+- Relationships between tables are created by sharing common columns (keys).
+
+
+2. WHY IS IT CALLED "RELATIONAL"?
+--------------------------------------------------------------------------------
+1. Mathematical Foundation: In relational algebra and set theory, a relation is 
+   defined as a subset of the Cartesian product of a list of domains. In simple 
+   terms: a Table is mathematically a Relation.
+2. Inter-Table Relationships: Tables relate to one another through key columns.
+   For example, a `students` table relates to a `departments` table through 
+   `dept_id`.
+
+
+3. CORE COMPONENTS OF THE RELATIONAL MODEL
+--------------------------------------------------------------------------------
++-------------------+---------------------------------------------------------+
+| Component         | Meaning                                                 |
++-------------------+---------------------------------------------------------+
+| Table (Relation)  | A two-dimensional grid of rows and columns.             |
+| Row (Tuple)       | A horizontal record representing a single entity.       |
+| Column (Attribute)| A named vertical field representing a property.         |
+| Cell              | The intersection of one row and one column (holds value)|
+| Domain            | The set of permitted values for a given column.         |
+| Primary Key       | A column (or set of columns) that uniquely identifies   |
+|                   | each row in a table.                                    |
+| Foreign Key       | A column in one table that references the Primary Key   |
+|                   | in another table to establish a link.                   |
++-------------------+---------------------------------------------------------+
+
+
+4. VISUALIZING TABLES AND RELATIONSHIPS
+--------------------------------------------------------------------------------
+
+Table: departments
++---------+-------------------+---------------+
+| dept_id | dept_name         | hod_name      |
++---------+-------------------+---------------+
+| 1       | Computer Science  | Dr. Raman     |  <-- Primary Key: dept_id
+| 2       | Data Science      | Dr. Anitha    |
++---------+-------------------+---------------+
+
+Table: students
++------------+---------+-----+---------+-------+-----------+
+| student_id | name    | age | dept_id | marks | city      |
++------------+---------+-----+---------+-------+-----------+
+| 101        | Arun    | 20  | 1       | 85    | Chennai   |
+| 102        | Priya   | 21  | 2       | 92    | Chennai   |
+| 103        | Rahul   | 19  | 1       | 76    | Bangalore |
++------------+---------+-----+---------+-------+-----------+
+       ^                         ^
+  Primary Key               Foreign Key (References departments.dept_id)
+
+
+5. BASIC IDEA OF KEYS
+--------------------------------------------------------------------------------
+Keys enforce uniqueness and integrity:
+1. Primary Key:
+   - Must be UNIQUE for every record.
+   - CANNOT contain NULL values.
+   - Example: `student_id` (No two students have the same ID).
+2. Foreign Key:
+   - Maintains "Referential Integrity".
+   - Ensures that a student cannot be assigned to a `dept_id` that does not 
+     exist in the `departments` table.
+
+
+6. REAL-LIFE USE CASE: E-COMMERCE
+--------------------------------------------------------------------------------
+- Customers Table (customer_id [PK], name, email, phone)
+- Orders Table (order_id [PK], customer_id [FK], order_date, total_amount)
+- A customer can place multiple orders. The `customer_id` inside the Orders 
+  table links every order back to the exact customer who placed it.
+
+
+7. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- Proposed by Dr. E.F. Codd in 1970.
+- Data is represented strictly as two-dimensional tables (relations).
+- Rows are tuples (records); Columns are attributes (fields).
+- Primary Key uniquely identifies each row and cannot be NULL.
+- Foreign Key connects tables together and preserves referential integrity.

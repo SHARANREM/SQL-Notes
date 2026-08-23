@@ -1,0 +1,102 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.6.2: MYSQL NUMERIC (MATH) FUNCTIONS
+================================================================================
+
+1. WHAT ARE NUMERIC FUNCTIONS?
+--------------------------------------------------------------------------------
+Numeric (Mathematical) functions perform operations on numeric values or columns 
+and return a single calculated numeric result for each row.
+
+
+2. COMMONLY USED MYSQL NUMERIC FUNCTIONS
+--------------------------------------------------------------------------------
++--------------------+---------------------------------------+-----------------+
+| Function & Syntax  | Purpose                               | Example Output  |
++--------------------+---------------------------------------+-----------------+
+| `ROUND(x, d)`      | Rounds `x` to `d` decimal places.     | `ROUND(85.67, 1)`|
+|                    | If `d` is omitted, rounds to integer. | -> 85.7         |
+| `CEIL(x)`          | Returns smallest integer greater than | `CEIL(85.12)`   |
+| (or `CEILING(x)`)  | or equal to `x` (Rounds UP).          | -> 86           |
+| `FLOOR(x)`         | Returns largest integer less than or  | `FLOOR(85.99)`  |
+|                    | equal to `x` (Rounds DOWN / Truncates)| -> 85           |
+| `ABS(x)`           | Returns the absolute (positive) value.| `ABS(-25)` -> 25|
+| `MOD(n, m)`        | Returns the remainder of `n / m`.     | `MOD(17, 5)`    |
+| (or `n % m`)       | (Modulo operator).                    | -> 2            |
+| `POWER(x, y)`      | Returns `x` raised to the power `y`.  | `POWER(2, 3)`   |
+| (or `POW(x, y)`)   |                                       | -> 8            |
+| `SQRT(x)`          | Returns square root of positive `x`.  | `SQRT(49)` -> 7 |
++--------------------+---------------------------------------+-----------------+
+
+
+3. STUDENTS DATABASE & MATH EXAMPLES
+--------------------------------------------------------------------------------
+
+Example 1: Comparing ROUND, CEIL, and FLOOR
+Scenario: Suppose students receive percentage scores with decimals (e.g., marks out of 100 / 1.15).
+Query:
+SELECT 
+    name,
+    marks / 1.15 AS Exact_Score,
+    ROUND(marks / 1.15, 2) AS Rounded_Score,
+    CEIL(marks / 1.15) AS Ceil_Score,
+    FLOOR(marks / 1.15) AS Floor_Score
+FROM students
+WHERE marks IS NOT NULL
+ORDER BY marks DESC;
+
+Expected Output 1 (Selected Rows):
++-------+-------------+---------------+------------+-------------+
+| name  | Exact_Score | Rounded_Score | Ceil_Score | Floor_Score |
++-------+-------------+---------------+------------+-------------+
+| Sneha | 82.6086956  |         82.61 |         83 |          82 |
+| Priya | 80.0000000  |         80.00 |         80 |          80 |
+| Divya | 76.5217391  |         76.52 |         77 |          76 |
+| Arun  | 73.9130434  |         73.91 |         74 |          73 |
++-------+-------------+---------------+------------+-------------+
+
+--------------------------------------------------------------------------------
+
+Example 2: ABS() Function
+Scenario: Calculate the deviation of each student's score from the class benchmark (80).
+Query:
+SELECT 
+    name, 
+    marks, 
+    marks - 80 AS Raw_Difference, 
+    ABS(marks - 80) AS Absolute_Deviation
+FROM students
+WHERE marks IS NOT NULL;
+
+Expected Output 2:
++---------+-------+----------------+--------------------+
+| name    | marks | Raw_Difference | Absolute_Deviation |
++---------+-------+----------------+--------------------+
+| Arun    |    85 |              5 |                  5 |
+| Priya   |    92 |             12 |                 12 |
+| Rahul   |    76 |             -4 |                  4 |
+| Divya   |    88 |              8 |                  8 |
+| Karthik |    67 |            -13 |                 13 |
+| Vikram  |    58 |            -22 |                 22 |
++---------+-------+----------------+--------------------+
+
+--------------------------------------------------------------------------------
+
+Example 3: MOD() Function
+Scenario: Check if student ID is Even or Odd.
+Query:
+SELECT 
+    student_id, 
+    name, 
+    MOD(student_id, 2) AS Remainder,
+    IF(MOD(student_id, 2) = 0, 'Even ID', 'Odd ID') AS ID_Type
+FROM students;
+
+
+4. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- `CEIL(x)` always rounds UP to the next integer.
+- `FLOOR(x)` always rounds DOWN to the previous integer.
+- `ROUND(x, d)` rounds up if the next digit is >= 5, otherwise rounds down.
+- `MOD(N, M)` returns the remainder of `N` divided by `M`.
+- `SQRT()` on negative numbers returns `NULL`.

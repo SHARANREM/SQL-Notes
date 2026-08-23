@@ -1,0 +1,52 @@
+================================================================================
+INSERT SCRIPT: COURSES TABLE (28 COURSES)
+================================================================================
+
+USE students_db;
+
+INSERT INTO courses (course_id, course_name, department_id, credits) VALUES
+-- Computer Science Department (department_id = 1)
+(101, 'Python Programming', 1, 4),
+(102, 'Data Structures & Algorithms', 1, 4),
+(103, 'Database Management Systems', 1, 4),
+(104, 'Operating Systems', 1, 3),
+(105, 'Computer Networks', 1, 3),
+(106, 'Web Technology', 1, 3),
+(107, 'Cloud Computing', 1, 3),
+
+-- Data Science Department (department_id = 2)
+(201, 'Introduction to Data Science', 2, 4),
+(202, 'Machine Learning', 2, 4),
+(203, 'Big Data Analytics', 2, 3),
+(204, 'Deep Learning', 2, 4),
+(205, 'Data Visualization with PowerBI', 2, 3),
+
+-- Information Technology Department (department_id = 3)
+(301, 'Software Engineering', 3, 3),
+(302, 'Cybersecurity Fundamentals', 3, 3),
+(303, 'Mobile App Development', 3, 4),
+(304, 'Internet of Things', 3, 3),
+
+-- Commerce Department (department_id = 4)
+(401, 'Financial Accounting', 4, 4),
+(402, 'Business Economics', 4, 3),
+(403, 'Corporate Tax Law', 4, 3),
+(404, 'Auditing & Assurance', 4, 3),
+
+-- Mathematics Department (department_id = 5)
+(501, 'Discrete Mathematics', 5, 4),
+(502, 'Linear Algebra', 5, 4),
+(503, 'Probability & Statistics', 5, 4),
+
+-- Physics Department (department_id = 6)
+(601, 'Classical Mechanics', 6, 4),
+(602, 'Quantum Physics', 6, 4),
+
+-- English Department (department_id = 7)
+(701, 'Technical Writing & Communication', 7, 2),
+(702, 'Business English', 7, 2),
+
+-- Business Administration Department (department_id = 8)
+(801, 'Principles of Management', 8, 3),
+(802, 'Marketing Management', 8, 3),
+(803, 'Organizational Behaviour', 8, 3);

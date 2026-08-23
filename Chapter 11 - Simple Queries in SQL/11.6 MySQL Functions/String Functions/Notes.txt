@@ -1,0 +1,147 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.6.1: MYSQL STRING FUNCTIONS
+================================================================================
+
+1. WHAT IS A FUNCTION IN SQL?
+--------------------------------------------------------------------------------
+A function in SQL is a built-in, pre-compiled program that takes one or more 
+input values (arguments), performs a specific operation, and returns a single 
+resulting value.
+
+Scalar (Single-Row) Functions:
+- Operate on individual values in each row.
+- Return exactly one output value for every row queried.
+
+
+2. COMMONLY USED MYSQL STRING FUNCTIONS
+--------------------------------------------------------------------------------
++--------------------+---------------------------------------+-----------------+
+| Function & Syntax  | Purpose                               | Example Output  |
++--------------------+---------------------------------------+-----------------+
+| `UPPER(str)`       | Converts text to uppercase.           | `UPPER('arun')` |
+| (or `UCASE(str)`)  |                                       | -> 'ARUN'       |
+| `LOWER(str)`       | Converts text to lowercase.           | `LOWER('PRIYA')`|
+| (or `LCASE(str)`)  |                                       | -> 'priya'      |
+| `LENGTH(str)`      | Returns string byte/character length. | `LENGTH('Arun')`|
+|                    |                                       | -> 4            |
+| `CONCAT(s1, s2...)`| Concatenates two or more strings.     | `CONCAT('A','B')`|
+|                    |                                       | -> 'AB'         |
+| `SUBSTRING(s,p,l)` | Extracts substring from position `p`  | `SUBSTRING('CS',|
+| (or `MID(s,p,l)`)  | for length `l`.                       |  1, 1)` -> 'C'  |
+| `LEFT(str, n)`     | Returns leftmost `n` characters.      | `LEFT('Data', 2)`|
+|                    |                                       | -> 'Da'         |
+| `RIGHT(str, n)`    | Returns rightmost `n` characters.     | `RIGHT('Data',2)`|
+|                    |                                       | -> 'ta'         |
+| `TRIM(str)`        | Removes leading & trailing spaces.    | `TRIM(' hi ')`  |
+|                    |                                       | -> 'hi'         |
++--------------------+---------------------------------------+-----------------+
+
+
+3. STUDENTS DATABASE EXAMPLES
+--------------------------------------------------------------------------------
+
+Example 1: UPPER() and LOWER()
+Scenario: Standardize student names in uppercase and cities in lowercase.
+Query:
+SELECT 
+    name, 
+    UPPER(name) AS Name_Uppercase, 
+    LOWER(city) AS City_Lowercase
+FROM students;
+
+Expected Output 1:
++---------+----------------+----------------+
+| name    | Name_Uppercase | City_Lowercase |
++---------+----------------+----------------+
+| Arun    | ARUN           | chennai        |
+| Priya   | PRIYA          | chennai        |
+| Rahul   | RAHUL          | bangalore      |
+| Divya   | DIVYA          | chennai        |
+| Karthik | KARTHIK        | madurai        |
+| Sneha   | SNEHA          | bangalore      |
+| Vikram  | VIKRAM         | coimbatore     |
+| Ananya  | ANANYA         | madurai        |
+| Rajesh  | RAJESH         | salem          |
+| Meera   | MEERA          | chennai        |
++---------+----------------+----------------+
+
+--------------------------------------------------------------------------------
+
+Example 2: LENGTH()
+Scenario: Find the character count of each student's name.
+Query:
+SELECT name, LENGTH(name) AS Name_Length
+FROM students;
+
+Expected Output 2:
++---------+-------------+
+| name    | Name_Length |
++---------+-------------+
+| Arun    |           4 |
+| Priya   |           5 |
+| Rahul   |           5 |
+| Divya   |           5 |
+| Karthik |           7 |
+| Sneha   |           5 |
+| Vikram  |           6 |
+| Ananya  |           6 |
+| Rajesh  |           6 |
+| Meera   |           5 |
++---------+-------------+
+
+--------------------------------------------------------------------------------
+
+Example 3: CONCAT()
+Scenario: Combine student name and department into a formatted title.
+Query:
+SELECT CONCAT(name, ' (', IFNULL(department, 'Undeclared'), ')') AS Student_Profile
+FROM students;
+
+Expected Output 3:
++----------------------+
+| Student_Profile      |
++----------------------+
+| Arun (CS)            |
+| Priya (DS)           |
+| Rahul (CS)           |
+| Divya (IT)           |
+| Karthik (DS)         |
+| Sneha (IT)           |
+| Vikram (CS)          |
+| Ananya (DS)          |
+| Rajesh (IT)          |
+| Meera (Undeclared)   |
++----------------------+
+
+--------------------------------------------------------------------------------
+
+Example 4: SUBSTRING() / SUBSTR()
+Scenario: Extract the first 3 characters of each student's name for ID badge generation.
+Query:
+SELECT name, SUBSTRING(name, 1, 3) AS Badge_Code
+FROM students;
+
+Expected Output 4:
++---------+------------+
+| name    | Badge_Code |
++---------+------------+
+| Arun    | Aru        |
+| Priya   | Pri        |
+| Rahul   | Rah        |
+| Divya   | Div        |
+| Karthik | Kar        |
+| Sneha   | Sne        |
+| Vikram  | Vik        |
+| Ananya  | Ana        |
+| Rajesh  | Raj        |
+| Meera   | Mee        |
++---------+------------+
+
+
+4. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- In SQL/MySQL, string indexing starts at position 1 (NOT 0 like in C++/Java/Python).
+- If any argument inside `CONCAT(...)` is `NULL`, the entire `CONCAT` output 
+  becomes `NULL` in MySQL! Use `IFNULL()` inside `CONCAT` to guard against this.
+- `UPPER` and `UCASE` are synonyms; `LOWER` and `LCASE` are synonyms.

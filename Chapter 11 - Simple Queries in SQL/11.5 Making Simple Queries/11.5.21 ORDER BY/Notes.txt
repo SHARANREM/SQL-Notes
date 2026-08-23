@@ -1,0 +1,136 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.5.21: SORTING RESULTS (ORDER BY CLAUSE)
+================================================================================
+
+1. WHAT IS THE ORDER BY CLAUSE?
+--------------------------------------------------------------------------------
+The `ORDER BY` clause sorts the rows in the final result set in either Ascending 
+(increasing) or Descending (decreasing) order based on one or more columns or expressions.
+
+Keywords:
+- `ASC`  : Ascending order (A to Z, 0 to 9, oldest date to newest date). DEFAULT.
+- `DESC` : Descending order (Z to A, 9 to 0, newest date to oldest date).
+
+
+2. WHY DO WE USE IT?
+--------------------------------------------------------------------------------
+- In relational database theory, tables are unordered sets of rows.
+- Unless `ORDER BY` is specified, the order in which rows are returned is 
+  undefined and unpredictable.
+- Essential for ranking (top scorers, highest salaries, recent orders).
+
+
+3. SYNTAX
+--------------------------------------------------------------------------------
+-- Single Column Sort:
+SELECT column1, column2, ...
+FROM table_name
+[WHERE condition]
+ORDER BY column_name [ASC | DESC];
+
+-- Multi-Column Sort:
+SELECT column1, column2, ...
+FROM table_name
+ORDER BY col1 ASC, col2 DESC;
+
+
+4. STUDENTS DATABASE EXAMPLES
+--------------------------------------------------------------------------------
+
+Example 1: Ascending Sort (Default)
+Scenario: Sort all students by their marks from lowest to highest.
+Query:
+SELECT name, department, marks
+FROM students
+WHERE marks IS NOT NULL
+ORDER BY marks;  -- ASC is default
+
+Expected Output 1:
++---------+------------+-------+
+| name    | department | marks |
++---------+------------+-------+
+| Vikram  | CS         |    58 |
+| Karthik | DS         |    67 |
+| Rajesh  | IT         |    70 |
+| Rahul   | CS         |    76 |
+| Ananya  | DS         |    82 |
+| Arun    | CS         |    85 |
+| Divya   | IT         |    88 |
+| Priya   | DS         |    92 |
+| Sneha   | IT         |    95 |
++---------+------------+-------+
+
+--------------------------------------------------------------------------------
+
+Example 2: Descending Sort (DESC)
+Scenario: Display students ranked from highest marks (rank 1) to lowest.
+Query:
+SELECT name, department, marks
+FROM students
+WHERE marks IS NOT NULL
+ORDER BY marks DESC;
+
+Expected Output 2:
++---------+------------+-------+
+| name    | department | marks |
++---------+------------+-------+
+| Sneha   | IT         |    95 |
+| Priya   | DS         |    92 |
+| Divya   | IT         |    88 |
+| Arun    | CS         |    85 |
+| Ananya  | DS         |    82 |
+| Rahul   | CS         |    76 |
+| Rajesh  | IT         |    70 |
+| Karthik | DS         |    67 |
+| Vikram  | CS         |    58 |
++---------+------------+-------+
+
+--------------------------------------------------------------------------------
+
+Example 3: Sorting on Multiple Columns
+Scenario: Sort students alphabetically by Department (ASC), and within each 
+department sort by Marks in descending order (DESC).
+Query:
+SELECT department, name, marks
+FROM students
+WHERE department IS NOT NULL
+ORDER BY department ASC, marks DESC;
+
+Expected Output 3:
++------------+---------+-------+
+| department | name    | marks |
++------------+---------+-------+
+| CS         | Arun    |    85 |
+| CS         | Rahul   |    76 |
+| CS         | Vikram  |    58 |
+| DS         | Priya   |    92 |
+| DS         | Ananya  |    82 |
+| DS         | Karthik |    67 |
+| IT         | Sneha   |    95 |
+| IT         | Divya   |    88 |
+| IT         | Rajesh  |    70 |
++------------+---------+-------+
+
+--------------------------------------------------------------------------------
+
+Example 4: Sorting by Column Alias
+SELECT name, marks + 5 AS Total_Marks
+FROM students
+WHERE marks IS NOT NULL
+ORDER BY Total_Marks DESC;
+
+
+5. HOW NULL VALUES ARE SORTED IN MYSQL
+--------------------------------------------------------------------------------
+- In MySQL, `NULL` values are treated as the lowest possible values.
+- In `ASC` order: NULL values appear at the TOP (first).
+- In `DESC` order: NULL values appear at the BOTTOM (last).
+
+
+6. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- `ORDER BY` is always the LAST clause in a standard SELECT query.
+- If neither `ASC` nor `DESC` is specified, `ASC` is applied by default.
+- You can sort by column names, column aliases, expressions, or positional indexes (e.g., `ORDER BY 2`).
+- Multi-column sorting resolves ties in the first column using the second column.

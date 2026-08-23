@@ -1,0 +1,77 @@
+================================================================================
+CHAPTER 10: RELATIONAL DATABASES
+TOPIC 10.4.2: STRUCTURE OF RELATIONAL DATABASES
+================================================================================
+
+1. WHAT IS THE STRUCTURE OF A RELATIONAL DATABASE?
+--------------------------------------------------------------------------------
+A Relational Database is organized in a hierarchical, multi-tiered structure:
+
+  DATABASE SERVER (e.g., MySQL Server Instance)
+     │
+     └── DATABASE (Schema, e.g., students_db)
+          │
+          ├── TABLES (Relations, e.g., students, departments)
+          │    │
+          │    ├── COLUMNS (Attributes / Fields with Data Types & Constraints)
+          │    │
+          │    └── ROWS (Tuples / Records of Data)
+          │
+          ├── VIEWS (Virtual Tables)
+          ├── INDEXES (Search acceleration structures)
+          └── CONSTRAINTS (Rules enforcing integrity: PK, FK, NOT NULL, CHECK)
+
+
+2. HOW THE COMPONENTS FIT TOGETHER
+--------------------------------------------------------------------------------
++-------------------+---------------------------------------------------------+
+| Hierarchy Level   | Description & Example                                   |
++-------------------+---------------------------------------------------------+
+| Database System   | The software engine running on a server host.           |
+| Database / Schema | A container grouping related tables and objects.        |
+|                   | Example: `college_management_db`                        |
+| Table (Relation)  | A structured 2D matrix representing an entity.          |
+|                   | Example: `students` table, `courses` table              |
+| Column (Field)    | An attribute with a specific data type and domain.      |
+|                   | Example: `marks INT`, `name VARCHAR(50)`                |
+| Row (Tuple)       | An individual record containing values for each column. |
+|                   | Example: (101, 'Arun', 20, 'CS', 85, 'Chennai')         |
+| Keys & Links      | Rules connecting tables (Primary & Foreign Keys).       |
++-------------------+---------------------------------------------------------+
+
+
+3. RELATIONAL INTEGRITY CONSTRAINTS
+--------------------------------------------------------------------------------
+Integrity constraints ensure that the database remains accurate and reliable:
+
+1. Domain Integrity:
+   Every entry in a column must adhere to the defined data type and range.
+   Example: `marks` cannot accept alphabets like "ABC".
+2. Entity Integrity:
+   The Primary Key of a table must be unique and cannot contain NULL values.
+   Example: Every student must have a valid, unique `student_id`.
+3. Referential Integrity:
+   A Foreign Key value in one table must match an existing Primary Key in the 
+   referenced table, or be NULL.
+   Example: A student cannot belong to `department_id = 99` if department 99 
+   does not exist in the `departments` table.
+4. User-Defined Integrity:
+   Custom business rules applied via CHECK constraints or triggers.
+   Example: `CHECK (marks >= 0 AND marks <= 100)`.
+
+
+4. REAL-LIFE PERSPECTIVE: UNIVERSITY SYSTEM
+--------------------------------------------------------------------------------
+- Database: `university_db`
+- Tables: `students`, `professors`, `courses`, `enrollments`
+- Integrity: An enrollment record connects a `student_id` with a `course_id`. 
+  Referential integrity prevents enrolling a non-existent student into a 
+  non-existent course.
+
+
+5. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- A database contains tables; tables contain columns (fields) and rows (records).
+- Data types and domains govern valid column values.
+- Entity integrity requires unique, non-null Primary Keys.
+- Referential integrity governs valid Foreign Key relationships between tables.

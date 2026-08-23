@@ -1,0 +1,97 @@
+================================================================================
+CHAPTER 10: RELATIONAL DATABASES
+TOPIC 10.4: RELATIONAL MODEL TERMINOLOGY
+================================================================================
+
+1. FORMAL RELATIONAL TERMINOLOGY
+--------------------------------------------------------------------------------
+In Relational Database Theory, specific formal mathematical terms correspond to 
+everyday database concepts:
+
++-------------------+--------------------+-------------------------------------+
+| Formal RDBMS Term | Common Term        | Meaning & Definition                |
++-------------------+--------------------+-------------------------------------+
+| Relation          | Table              | A 2D grid of rows and columns.      |
+| Tuple             | Row / Record       | A single horizontal record in table.|
+| Attribute         | Column / Field     | A named characteristic or property. |
+| Domain            | Data Pool / Type   | The set of allowable atomic values  |
+|                   |                    | for a given attribute.              |
+| Degree            | Number of Columns  | Total count of attributes in table. |
+| Cardinality       | Number of Rows     | Total count of tuples in table.     |
+| Schema            | Table Definition   | The structure (name + column types).|
+| Instance          | Current Snapshot   | The data stored at a given moment.  |
+| Primary Key       | Unique Identifier  | Unique, non-null row identifier.    |
+| Candidate Key     | Eligible Key       | Any attribute capable of being a PK.|
+| Alternate Key     | Secondary Key      | Candidate key not chosen as the PK. |
+| Foreign Key       | Reference Key      | Attribute referencing another PK.   |
++-------------------+--------------------+-------------------------------------+
+
+
+2. DETAILED EXPLANATION WITH STUDENTS TABLE EXAMPLE
+--------------------------------------------------------------------------------
+Consider the following table named `students`:
+
++------------+---------+-----+------------+-------+-----------+
+| student_id | name    | age | department | marks | city      |
++------------+---------+-----+------------+-------+-----------+
+| 101        | Arun    | 20  | CS         | 85    | Chennai   |
+| 102        | Priya   | 21  | DS         | 92    | Chennai   |
+| 103        | Rahul   | 19  | CS         | 76    | Bangalore |
+| 104        | Divya   | 20  | IT         | 88    | Chennai   |
+| 105        | Karthik | 22  | DS         | 67    | Madurai   |
++------------+---------+-----+------------+-------+-----------+
+
+Let us analyze this table:
+
+1. Relation Name: `students`
+2. Attributes (Columns): 6 attributes (`student_id`, `name`, `age`, 
+   `department`, `marks`, `city`).
+3. Degree of the Relation: 6 (Because there are 6 columns).
+4. Cardinality of the Relation: 5 (Because there are 5 student rows).
+5. Tuples (Rows): Each individual student record is a tuple. 
+   Example Tuple: (101, 'Arun', 20, 'CS', 85, 'Chennai').
+6. Domain of `marks`: Integers from 0 to 100.
+7. Domain of `age`: Integers typically between 15 and 30.
+8. Primary Key: `student_id` (Ensures every student is uniquely identified).
+
+
+3. DEGREE VS. CARDINALITY: EASY MNEMONIC
+--------------------------------------------------------------------------------
+- Degree = Columns (Think: "Degree in vertical columns / skills")
+- Cardinality = Rows / Counts (Think: "Cardinal count of people/records")
+
+If we add 1 new student (row) to the table:
+- Cardinality changes from 5 to 6.
+- Degree remains 6.
+
+If we add 1 new column `email` to the table:
+- Cardinality remains 6.
+- Degree changes from 6 to 7.
+
+
+4. KEYS IN DETAIL
+--------------------------------------------------------------------------------
++----------------+-------------------------------------------------------------+
+| Key Type       | Definition & Example in Students Context                    |
++----------------+-------------------------------------------------------------+
+| Candidate Key  | An attribute (or minimal set) that can uniquely identify a  |
+|                | tuple. E.g., `student_id`, `email`, `registration_no`.      |
+| Primary Key    | The candidate key specifically chosen to identify rows.     |
+|                | E.g., `student_id`. (Must be UNIQUE and NOT NULL).          |
+| Alternate Key  | Candidate keys that were not chosen as the Primary Key.     |
+|                | E.g., `email`, `registration_no`.                           |
+| Composite Key  | A Primary Key composed of 2 or more attributes.             |
+|                | E.g., `(roll_no, semester)` in an exam marks table.         |
+| Foreign Key    | A column referencing the Primary Key of another relation.   |
++----------------+-------------------------------------------------------------+
+
+
+5. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- Relation = Table
+- Tuple = Row
+- Attribute = Column
+- Degree = Number of Columns (Attributes)
+- Cardinality = Number of Rows (Tuples)
+- Domain = Set of valid values for a column
+- Primary Key cannot be NULL and must be unique.

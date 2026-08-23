@@ -1,0 +1,6 @@
+{
+  "name": "SQL & Relational Databases Teaching Notes",
+  "description": "Comprehensive W3Schools-style interactive learning suite for Chapter 6 (File Handling in Python), Chapter 10 (Relational Databases), and Chapter 11 (Simple Queries in SQL) with StudentDB SQL datasets and virtual Python file execution.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

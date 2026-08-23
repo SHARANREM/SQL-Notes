@@ -1,0 +1,74 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.2.3: NULL VALUES IN MYSQL
+================================================================================
+
+1. WHAT IS A NULL VALUE?
+--------------------------------------------------------------------------------
+A NULL value in SQL represents a missing, unknown, unassigned, unavailable, or 
+inapplicable data value in a column.
+
+Critical Distinctions:
+- NULL IS NOT ZERO (`0` is a known mathematical integer number).
+- NULL IS NOT AN EMPTY STRING (`''` is a known text string with length 0).
+- NULL IS NOT A BLANK SPACE (`' '` is a string with 1 space character).
+- NULL simply means: "Value is currently unknown or not provided."
+
+
+2. COMPARISON TABLE: NULL VS. ZERO VS. EMPTY STRING
+--------------------------------------------------------------------------------
++------------------+---------------------+-------------------+-----------------+
+| Value            | Meaning             | Data Type         | ASCII / Storage |
++------------------+---------------------+-------------------+-----------------+
+| NULL             | Unknown / Missing   | None (State)      | 1 bit flag      |
+| 0 (Zero)         | Known number zero   | INT / Numeric     | 4 bytes integer |
+| '' (Empty Str)   | Known 0-length text | VARCHAR / CHAR    | 1 byte length   |
++------------------+---------------------+-------------------+-----------------+
+
+Real-Life Example:
+- A student scored `0` in an exam -> The student attended and got zero marks.
+- A student's marks are `NULL` -> The student was absent or marks are not yet entered.
+
+
+3. KEY PROPERTIES OF NULL VALUES
+--------------------------------------------------------------------------------
+1. Arithmetic with NULL results in NULL:
+   - `marks + 10` evaluates to `NULL` if `marks` is NULL.
+   - `NULL * 5` evaluates to `NULL`.
+2. Comparisons with `=` or `!=` fail on NULL:
+   - `WHERE marks = NULL` will NEVER return any rows!
+   - You must always use `IS NULL` or `IS NOT NULL`.
+3. Aggregate Functions ignore NULL:
+   - `SUM(marks)` sums only non-null values.
+   - `AVG(marks)` computes average dividing by count of non-null rows.
+   - `COUNT(column)` counts only non-null rows.
+   - Exception: `COUNT(*)` counts all rows regardless of NULLs.
+
+
+4. STUDENTS TABLE EXAMPLE
+--------------------------------------------------------------------------------
+Suppose student 106 has not yet been assigned to a department:
++------------+---------+-----+------------+-------+-----------+
+| student_id | name    | age | department | marks | city      |
++------------+---------+-----+------------+-------+-----------+
+| 106        | Sneha   | 20  | NULL       | 80    | Chennai   |
++------------+---------+-----+------------+-------+-----------+
+
+Correct Query to Find Students Without Department:
+SELECT name, city 
+FROM students 
+WHERE department IS NULL;
+
+Incorrect Query (Will return 0 rows):
+SELECT name, city 
+FROM students 
+WHERE department = NULL;  -- WRONG!
+
+
+5. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- NULL means value is missing or unknown.
+- NULL is neither 0 nor an empty string `''`.
+- Any arithmetic operation on NULL produces NULL.
+- Always use `IS NULL` or `IS NOT NULL` to test for missing values.
+- Primary Key columns can NEVER contain NULL.

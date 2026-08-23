@@ -1,0 +1,59 @@
+================================================================================
+CHAPTER 10: RELATIONAL DATABASES
+TOPIC 10.5: BRIEF HISTORY OF MYSQL
+================================================================================
+
+1. ORIGIN OF MYSQL
+--------------------------------------------------------------------------------
+- Created by: Michael "Monty" Widenius, David Axmark, and Allan Larsson in Sweden.
+- Company: Founded as MySQL AB in 1995.
+- Name Origin: Named after Monty Widenius's daughter, "My".
+- First Internal Release: May 23, 1995.
+- Open Source Release: Released under the GNU General Public License (GPL) in 2000.
+
+
+2. KEY MILESTONES IN MYSQL HISTORY
+--------------------------------------------------------------------------------
++------+-----------------------------------------------------------------------+
+| Year | Milestone                                                             |
++------+-----------------------------------------------------------------------+
+| 1995 | First release of MySQL created for Swedish company MySQL AB.          |
+| 2000 | MySQL goes open source (GPL), accelerating global adoption.           |
+| 2001 | Introduction of the InnoDB transactional storage engine.              |
+| 2008 | Sun Microsystems acquires MySQL AB for approximately $1 Billion.      |
+| 2010 | Oracle Corporation acquires Sun Microsystems, bringing MySQL under   |
+|      | Oracle management.                                                    |
+| 2018 | Release of MySQL 8.0 with JSON support, CTEs, and Window Functions.   |
++------+-----------------------------------------------------------------------+
+
+
+3. WHY DID MYSQL BECOME SO POPULAR?
+--------------------------------------------------------------------------------
+1. Open Source & Cost-Effective:
+   Free for community use under GPL, lowering software infrastructure costs.
+2. High Speed & Lightweight:
+   Designed for ultra-fast read operations, making it ideal for web applications.
+3. LAMP Stack Dominance:
+   Became the standard database for the LAMP stack (Linux, Apache, MySQL, PHP), 
+   powering WordPress, Wikipedia, Facebook, and Twitter in their early growth.
+4. Cross-Platform Portability:
+   Runs smoothly on Linux, Microsoft Windows, macOS, and UNIX.
+5. Rich Ecosystem & Reliability:
+   Strong community support, comprehensive documentation, and commercial backing 
+   by Oracle.
+
+
+4. MODERN RELEVANCE
+--------------------------------------------------------------------------------
+Today, MySQL remains one of the world's most widely used relational database 
+management systems. It powers major internet corporations (Uber, Airbnb, Netflix, 
+GitHub) and billions of dynamic websites worldwide.
+
+
+5. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- MySQL was created in 1995 by MySQL AB (founded by Michael Widenius & team).
+- Named after Monty's daughter "My".
+- Became open source in 2000.
+- Now maintained and developed by Oracle Corporation.
+- Standard database component of the LAMP/WAMP web development stack.

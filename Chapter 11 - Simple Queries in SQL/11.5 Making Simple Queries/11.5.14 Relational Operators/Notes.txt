@@ -1,0 +1,90 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.5.14: RELATIONAL (COMPARISON) OPERATORS
+================================================================================
+
+1. WHAT ARE RELATIONAL OPERATORS?
+--------------------------------------------------------------------------------
+Relational (or Comparison) operators compare two values, expressions, or columns. 
+They return a boolean result: TRUE (1), FALSE (0), or UNKNOWN (NULL).
+They are primarily used in the `WHERE` clause to filter data.
+
+
+2. LIST OF RELATIONAL OPERATORS IN MYSQL
+--------------------------------------------------------------------------------
++----------+-----------------------------+------------------------------------+
+| Operator | Meaning                     | Sample Condition                   |
++----------+-----------------------------+------------------------------------+
+| =        | Equal to                    | `department = 'CS'`                |
+| >        | Strictly Greater than       | `marks > 85`                       |
+| <        | Strictly Less than          | `age < 20`                         |
+| >=       | Greater than or Equal to    | `marks >= 80`                      |
+| <=       | Less than or Equal to       | `age <= 21`                        |
+| != or <> | Not Equal to                | `city != 'Chennai'`                |
++----------+-----------------------------+------------------------------------+
+
+
+3. STUDENTS DATABASE EXAMPLES
+--------------------------------------------------------------------------------
+
+Example 1: Equality (`=`)
+-- Find students who live in Chennai
+SELECT name, department, city
+FROM students
+WHERE city = 'Chennai';
+
+Expected Output 1:
++-------+------------+---------+
+| name  | department | city    |
++-------+------------+---------+
+| Arun  | CS         | Chennai |
+| Priya | DS         | Chennai |
+| Divya | IT         | Chennai |
+| Meera | NULL       | Chennai |
++-------+------------+---------+
+
+--------------------------------------------------------------------------------
+
+Example 2: Inequality (`!=` or `<>`)
+-- Find students who do NOT live in Chennai
+SELECT name, city
+FROM students
+WHERE city != 'Chennai';
+
+Expected Output 2:
++---------+------------+
+| name    | city       |
++---------+------------+
+| Rahul   | Bangalore  |
+| Karthik | Madurai    |
+| Sneha   | Bangalore  |
+| Vikram  | Coimbatore |
+| Ananya  | Madurai    |
+| Rajesh  | Salem      |
++---------+------------+
+
+--------------------------------------------------------------------------------
+
+Example 3: Greater Than or Equal To (`>=`)
+-- Find students who scored 85 or above
+SELECT name, marks
+FROM students
+WHERE marks >= 85;
+
+Expected Output 3:
++-------+-------+
+| name  | marks |
++-------+-------+
+| Arun  |    85 |
+| Priya |    92 |
+| Divya |    88 |
+| Sneha |    95 |
++-------+-------+
+
+
+4. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- String and date comparisons must have the literal enclosed in single quotes 
+  (e.g., `city = 'Chennai'`, `dob >= '2005-01-01'`).
+- Both `!=` and `<>` represent "not equal to". `<>` is the ANSI standard syntax.
+- Comparing with NULL using `=` or `!=` yields UNKNOWN (never true). Use `IS NULL`.

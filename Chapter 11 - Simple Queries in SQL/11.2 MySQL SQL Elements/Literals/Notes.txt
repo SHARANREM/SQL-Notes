@@ -1,0 +1,70 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.2.1: LITERALS IN MYSQL SQL
+================================================================================
+
+1. WHAT IS A LITERAL?
+--------------------------------------------------------------------------------
+A Literal (or constant) is a fixed data value written directly into an SQL 
+statement that does not change during query execution.
+
+Examples in a Query:
+SELECT name, 5, 'Passed' 
+FROM students 
+WHERE marks > 80;
+
+In this query:
+- `5` is a Numeric Literal.
+- `'Passed'` is a String Literal.
+- `80` is a Numeric Literal.
+- `name` and `marks` are column identifiers (NOT literals).
+
+
+2. TYPES OF LITERALS IN MYSQL
+--------------------------------------------------------------------------------
++-------------------+----------------------------+-----------------------------+
+| Literal Type      | Description & Rules        | Examples in SQL             |
++-------------------+----------------------------+-----------------------------+
+| Numeric Literals  | Raw numbers (integer or    | 101, 85, -15, 92.50, 0      |
+|                   | decimal). Written without  | (No quotes used)            |
+|                   | quotation marks.           |                             |
+| String (Text)     | Sequence of characters     | 'Arun', 'Computer Science', |
+| Literals          | enclosed in single (' ')   | "Chennai", 'Pass'           |
+|                   | or double (" ") quotes.    |                             |
+| Date & Time       | Date/time formatted as     | '2026-08-15',               |
+| Literals          | strings in YYYY-MM-DD or   | '2026-08-15 10:30:00'       |
+|                   | HH:MM:SS format.           |                             |
+| Boolean Literals  | Evaluates to TRUE (1) or   | TRUE, FALSE                 |
+|                   | FALSE (0).                 |                             |
+| Null Literal      | Represents unknown/absent  | NULL                        |
+|                   | value. Case-insensitive.   |                             |
++-------------------+----------------------------+-----------------------------+
+
+
+3. ESCAPING CHARACTERS IN STRING LITERALS
+--------------------------------------------------------------------------------
+If a string literal contains single quotes (e.g., student name "O'Connor"), 
+you can escape it in two ways:
+1. Using Backslash: `'O\'Connor'`
+2. Doubling the Quote: `'O''Connor'`
+
+
+4. EXAMPLES USING STUDENTS DATABASE
+--------------------------------------------------------------------------------
+Query with String and Numeric Literals:
+SELECT name, marks, 'Semester 1' AS Exam_Term
+FROM students
+WHERE marks >= 75 AND city = 'Chennai';
+
+Explanation:
+- `'Semester 1'` is a string literal attached to every row in the output.
+- `75` is a numeric literal used for score comparison.
+- `'Chennai'` is a string literal used for filtering city.
+
+
+5. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- Numeric literals must NEVER be enclosed in quotes (e.g., `85`, not `'85'`).
+- String and Date literals MUST be enclosed in quotes (e.g., `'Arun'`, `'2026-01-01'`).
+- Single quotes (`'...'`) are the SQL standard for string literals.
+- `NULL` is a special literal representing the absence of data.

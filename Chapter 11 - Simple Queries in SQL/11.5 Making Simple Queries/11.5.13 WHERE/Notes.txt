@@ -1,0 +1,84 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.5.13: SELECTING SPECIFIC ROWS (THE WHERE CLAUSE)
+================================================================================
+
+1. WHAT IS IT?
+--------------------------------------------------------------------------------
+The `WHERE` clause is used to filter records and return only those specific rows 
+that satisfy a specified search condition (predicate).
+- Selecting specific rows based on conditions is formally known as Selection 
+  in relational algebra.
+
+
+2. WHY DO WE USE IT?
+--------------------------------------------------------------------------------
+A college database contains thousands of students. You rarely want to see all 
+students at once. The `WHERE` clause allows you to retrieve:
+- Only students from Chennai.
+- Only students with marks > 80.
+- Only students belonging to the CS department.
+
+
+3. SYNTAX
+--------------------------------------------------------------------------------
+SELECT column1, column2, ...
+FROM table_name
+WHERE search_condition;
+
+
+4. STUDENTS DATABASE EXAMPLE
+--------------------------------------------------------------------------------
+Scenario: Retrieve the names, department, and marks of students who scored more 
+than 80 marks.
+
+Query:
+SELECT name, department, marks
+FROM students
+WHERE marks > 80;
+
+
+5. HOW MYSQL EVALUATES THE WHERE CLAUSE (STEP-BY-STEP)
+--------------------------------------------------------------------------------
+1. `FROM students` : Identifies the target table `students`.
+2. `WHERE marks > 80` : Iterates through each row in the table, one by one:
+   - Arun (85 > 80) -> TRUE (Row Selected)
+   - Priya (92 > 80) -> TRUE (Row Selected)
+   - Rahul (76 > 80) -> FALSE (Row Discarded)
+   - Divya (88 > 80) -> TRUE (Row Selected)
+   - Karthik (67 > 80) -> FALSE (Row Discarded)
+   - Sneha (95 > 80) -> TRUE (Row Selected)
+   - Vikram (58 > 80) -> FALSE (Row Discarded)
+   - Ananya (82 > 80) -> TRUE (Row Selected)
+   - Rajesh (70 > 80) -> FALSE (Row Discarded)
+   - Meera (NULL > 80) -> UNKNOWN (Row Discarded)
+3. `SELECT name, department, marks` : Projects only the requested columns for the 
+   matching rows.
+
+
+6. EXPECTED RESULT
+--------------------------------------------------------------------------------
++-------+------------+-------+
+| name  | department | marks |
++-------+------------+-------+
+| Arun  | CS         |    85 |
+| Priya | DS         |    92 |
+| Divya | IT         |    88 |
+| Sneha | IT         |    95 |
+| Ananya| DS         |    82 |
++-------+------------+-------+
+5 rows in set.
+
+
+7. REAL-LIFE USAGE
+--------------------------------------------------------------------------------
+- Banking: `SELECT * FROM transactions WHERE account_no = 984501 AND amount > 10000;`
+- E-commerce: `SELECT * FROM products WHERE stock_quantity > 0 AND category = 'Electronics';`
+
+
+8. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- The `WHERE` clause always comes immediately AFTER the `FROM` clause.
+- The condition in `WHERE` must evaluate to TRUE for a row to be included.
+- If a condition evaluates to FALSE or UNKNOWN (due to NULL), the row is omitted.
+- Column aliases created in `SELECT` cannot be referenced inside `WHERE`.

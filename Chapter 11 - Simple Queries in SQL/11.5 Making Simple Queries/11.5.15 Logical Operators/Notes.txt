@@ -1,0 +1,119 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.5.15: LOGICAL OPERATORS (AND, OR, NOT)
+================================================================================
+
+1. WHAT ARE LOGICAL OPERATORS?
+--------------------------------------------------------------------------------
+Logical operators are used to combine or negate multiple boolean search conditions 
+inside a `WHERE` clause.
+
+The three core logical operators in SQL are:
+1. `AND` : Returns TRUE only if ALL combined conditions are TRUE.
+2. `OR`  : Returns TRUE if AT LEAST ONE of the conditions is TRUE.
+3. `NOT` : Inverts the boolean truth value of a condition (TRUE becomes FALSE).
+
+
+2. TRUTH TABLES
+--------------------------------------------------------------------------------
++----------------+----------------+----------------+----------------+
+| Condition A    | Condition B    | A AND B        | A OR B         |
++----------------+----------------+----------------+----------------+
+| TRUE           | TRUE           | TRUE           | TRUE           |
+| TRUE           | FALSE          | FALSE          | TRUE           |
+| FALSE          | TRUE           | FALSE          | TRUE           |
+| FALSE          | FALSE          | FALSE          | FALSE          |
++----------------+----------------+----------------+----------------+
+
++----------------+----------------+
+| Condition A    | NOT A          |
++----------------+----------------+
+| TRUE           | FALSE          |
+| FALSE          | TRUE           |
++----------------+----------------+
+
+
+3. STUDENTS DATABASE EXAMPLES
+--------------------------------------------------------------------------------
+
+Example 1: Using AND
+Scenario: Find students from the 'CS' department who scored 75 or higher.
+Query:
+SELECT name, department, marks
+FROM students
+WHERE department = 'CS' AND marks >= 75;
+
+Expected Output 1:
++-------+------------+-------+
+| name  | department | marks |
++-------+------------+-------+
+| Arun  | CS         |    85 |
+| Rahul | CS         |    76 |
++-------+------------+-------+
+(Vikram is CS but has marks 58 < 75, so omitted).
+
+--------------------------------------------------------------------------------
+
+Example 2: Using OR
+Scenario: Find students who live in 'Bangalore' OR 'Madurai'.
+Query:
+SELECT name, city
+FROM students
+WHERE city = 'Bangalore' OR city = 'Madurai';
+
+Expected Output 2:
++---------+-----------+
+| name    | city      |
++---------+-----------+
+| Rahul   | Bangalore |
+| Karthik | Madurai   |
+| Sneha   | Bangalore |
+| Ananya  | Madurai   |
++---------+-----------+
+
+--------------------------------------------------------------------------------
+
+Example 3: Using NOT
+Scenario: Find students whose department is NOT 'IT'.
+Query:
+SELECT name, department
+FROM students
+WHERE NOT (department = 'IT');
+
+Expected Output 3:
++---------+------------+
+| name    | department |
++---------+------------+
+| Arun    | CS         |
+| Priya   | DS         |
+| Rahul   | CS         |
+| Karthik | DS         |
+| Vikram  | CS         |
+| Ananya  | DS         |
++---------+------------+
+
+--------------------------------------------------------------------------------
+
+Example 4: Combining AND and OR with Parentheses
+Scenario: Find CS or IT students who scored above 80.
+Query:
+SELECT name, department, marks
+FROM students
+WHERE (department = 'CS' OR department = 'IT') AND marks > 80;
+
+Expected Output 4:
++-------+------------+-------+
+| name  | department | marks |
++-------+------------+-------+
+| Arun  | CS         |    85 |
+| Divya | IT         |    88 |
+| Sneha | IT         |    95 |
++-------+------------+-------+
+
+
+4. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- `AND` requires both conditions to be true.
+- `OR` requires at least one condition to be true.
+- Always use parentheses `()` when combining `AND` and `OR` to explicitly control 
+  evaluation precedence (since `AND` naturally takes precedence over `OR`).

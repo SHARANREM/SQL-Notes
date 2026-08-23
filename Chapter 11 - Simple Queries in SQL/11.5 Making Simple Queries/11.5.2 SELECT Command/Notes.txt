@@ -1,0 +1,71 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.5.2: THE SELECT COMMAND (PROJECTION)
+================================================================================
+
+1. WHAT IS IT?
+--------------------------------------------------------------------------------
+The `SELECT` command is the foundational data query statement in SQL. It is used 
+to retrieve specific columns (attributes) from one or more tables. Selecting 
+specific columns is formally known as Projection in relational algebra.
+
+
+2. WHY DO WE USE IT?
+--------------------------------------------------------------------------------
+In real applications, tables may have 50+ columns. Often, you only need 1 or 2 
+columns (e.g., just student names and marks for a report). Selecting only the 
+columns you need saves network bandwidth, memory, and improves query speed.
+
+
+3. SYNTAX
+--------------------------------------------------------------------------------
+SELECT column1, column2, ...
+FROM table_name;
+
+
+4. STUDENTS DATABASE EXAMPLE
+--------------------------------------------------------------------------------
+Query:
+SELECT name, department
+FROM students;
+
+
+5. EXPLAINING THE EXAMPLE LINE-BY-LINE
+--------------------------------------------------------------------------------
+- `SELECT name, department`
+  Specifies that we only want to project and display the `name` and `department` 
+  columns in the output.
+- `FROM students;`
+  Specifies the source table from which the records should be retrieved.
+
+
+6. EXPECTED RESULT
+--------------------------------------------------------------------------------
++-----------+------------+
+| name      | department |
++-----------+------------+
+| Arun      | CS         |
+| Priya     | DS         |
+| Rahul     | CS         |
+| Divya     | IT         |
+| Karthik   | DS         |
+| Sneha     | IT         |
+| Vikram    | CS         |
+| Ananya    | DS         |
+| Rajesh    | IT         |
+| Meera     | NULL       |
++-----------+------------+
+10 rows in set.
+
+
+7. REAL-LIFE USAGE
+--------------------------------------------------------------------------------
+On a mobile app contact list, the app runs `SELECT contact_name, phone_number FROM contacts;` 
+to display the screen quickly without fetching heavy profile pictures or home addresses.
+
+
+8. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- Column names in the `SELECT` list must be separated by commas (`,`).
+- The order of columns in the output matches the order listed in `SELECT`.
+- Projection extracts vertical subsets (columns) from a table.

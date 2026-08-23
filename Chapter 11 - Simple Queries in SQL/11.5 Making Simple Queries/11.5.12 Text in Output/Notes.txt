@@ -1,0 +1,90 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.5.12: PUTTING TEXT IN THE QUERY OUTPUT
+================================================================================
+
+1. WHAT IS IT?
+--------------------------------------------------------------------------------
+You can include static character string literals directly inside the `SELECT` 
+list. MySQL will inject that exact fixed text into every single row of the result set.
+
+
+2. WHY DO WE USE IT?
+--------------------------------------------------------------------------------
+- To label or annotate query outputs for human-friendly printing.
+- To produce sentence-like formatted outputs (e.g., "Student Arun belongs to CS").
+- To append currency codes ('USD', 'INR') or unit indicators ('kg', 'marks').
+
+
+3. SYNTAX
+--------------------------------------------------------------------------------
+SELECT column1, 'Constant Text', column2
+FROM table_name;
+
+
+4. STUDENTS DATABASE EXAMPLE
+--------------------------------------------------------------------------------
+Query 1: Static Column Tag
+SELECT name, 'Student of Engineering' AS Role, department
+FROM students;
+
+Query 2: Combining Text with CONCAT Function
+SELECT CONCAT(name, ' studies in ', IFNULL(department, 'General'), ' department.') AS Student_Bio
+FROM students;
+
+
+5. EXPLAINING THE EXAMPLE LINE-BY-LINE
+--------------------------------------------------------------------------------
+- `SELECT name, 'Student of Engineering' AS Role, department`
+  MySQL places the literal string `'Student of Engineering'` in a new column 
+  named `Role` for each of the 10 student rows.
+- `FROM students;`
+  Reads records from the `students` table.
+
+
+6. EXPECTED RESULT
+--------------------------------------------------------------------------------
+Result for Query 1:
++---------+------------------------+------------+
+| name    | Role                   | department |
++---------+------------------------+------------+
+| Arun    | Student of Engineering | CS         |
+| Priya   | Student of Engineering | DS         |
+| Rahul   | Student of Engineering | CS         |
+| Divya   | Student of Engineering | IT         |
+| Karthik | Student of Engineering | DS         |
+| Sneha   | Student of Engineering | IT         |
+| Vikram  | Student of Engineering | CS         |
+| Ananya  | Student of Engineering | DS         |
+| Rajesh  | Student of Engineering | IT         |
+| Meera   | Student of Engineering | NULL       |
++---------+------------------------+------------+
+
+Result for Query 2 (Formatted Text):
++----------------------------------------------------+
+| Student_Bio                                        |
++----------------------------------------------------+
+| Arun studies in CS department.                     |
+| Priya studies in DS department.                    |
+| Rahul studies in CS department.                    |
+| Divya studies in IT department.                    |
+| Karthik studies in DS department.                  |
+| Sneha studies in IT department.                    |
+| Vikram studies in CS department.                   |
+| Ananya studies in DS department.                   |
+| Rajesh studies in IT department.                   |
+| Meera studies in General department.               |
++----------------------------------------------------+
+
+
+7. REAL-LIFE USAGE
+--------------------------------------------------------------------------------
+Automated certificate generation or letter templates:
+`SELECT CONCAT('Dear ', parent_name, ', your ward ', student_name, ' scored ', marks) FROM marksheet;`
+
+
+8. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- Constant strings in the `SELECT` clause must be enclosed in single quotes (`'...'`).
+- The constant string repeats in every row of the output.
+- Use `CONCAT()` to merge multiple text pieces and column values into one string.

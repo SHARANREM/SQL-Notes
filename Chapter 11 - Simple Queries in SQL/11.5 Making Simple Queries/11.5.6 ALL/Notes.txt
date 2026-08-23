@@ -1,0 +1,77 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.5.6: SELECTING FROM ALL ROWS (ALL KEYWORD)
+================================================================================
+
+1. WHAT IS IT?
+--------------------------------------------------------------------------------
+The `ALL` keyword specifies that all rows (including duplicates) should be 
+retained and displayed in the query result.
+- `ALL` is the exact opposite of `DISTINCT`.
+- `ALL` is the default behavior in SQL `SELECT` queries.
+
+
+2. WHY DO WE USE IT?
+--------------------------------------------------------------------------------
+Because `ALL` is default, writing `SELECT ALL column FROM table;` is completely 
+identical to writing `SELECT column FROM table;`. It is included in SQL for formal 
+symmetry with `DISTINCT` and for explicit clarity.
+
+
+3. SYNTAX
+--------------------------------------------------------------------------------
+SELECT ALL column1, column2
+FROM table_name;
+
+
+4. STUDENTS DATABASE EXAMPLE
+--------------------------------------------------------------------------------
+Query:
+SELECT ALL city
+FROM students;
+
+
+5. EXPLAINING THE EXAMPLE LINE-BY-LINE
+--------------------------------------------------------------------------------
+- `SELECT ALL city`
+  Explicitly instructs MySQL to return the `city` column for every single row, 
+  preserving all duplicate city names.
+- `FROM students;`
+  Reads from the `students` table.
+
+
+6. EXPECTED RESULT
+--------------------------------------------------------------------------------
++------------+
+| city       |
++------------+
+| Chennai    |
+| Chennai    |
+| Bangalore  |
+| Chennai    |
+| Madurai    |
+| Bangalore  |
+| Coimbatore |
+| Madurai    |
+| Salem      |
+| Chennai    |
++------------+
+10 rows in set. (All 10 rows shown, including repeated "Chennai" and "Bangalore").
+
+
+7. COMPARISON TABLE: ALL VS. DISTINCT
+--------------------------------------------------------------------------------
++-------------------+----------------------------+-----------------------------+
+| Clause Option     | Behavior with Duplicates   | Default Status              |
++-------------------+----------------------------+-----------------------------+
+| `SELECT ALL ...`  | Keeps all duplicate rows   | YES (Default behavior)      |
+| `SELECT DISTINCT` | Removes all duplicate rows | NO (Must be explicit)       |
++-------------------+----------------------------+-----------------------------+
+
+
+8. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- `ALL` is the default modifier for `SELECT`.
+- `SELECT city FROM students;` and `SELECT ALL city FROM students;` produce 
+  identical results.
+- `DISTINCT` is used when duplicates must be filtered out.

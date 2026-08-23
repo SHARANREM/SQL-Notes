@@ -1,0 +1,100 @@
+================================================================================
+CHAPTER 11: SIMPLE QUERIES IN SQL
+TOPIC 11.5.16: CONDITION BASED ON A RANGE (BETWEEN OPERATOR)
+================================================================================
+
+1. WHAT IS THE BETWEEN OPERATOR?
+--------------------------------------------------------------------------------
+The `BETWEEN` operator defines a search condition based on an inclusive range of 
+values (numbers, text, or dates).
+- `BETWEEN lower_limit AND upper_limit`
+- CRITICAL: In SQL, `BETWEEN` is INCLUSIVE (includes both boundary values).
+
+
+2. WHY DO WE USE IT?
+--------------------------------------------------------------------------------
+Instead of writing verbose compound conditions:
+`WHERE marks >= 70 AND marks <= 90`
+
+You can write cleaner, more readable SQL:
+`WHERE marks BETWEEN 70 AND 90`
+
+
+3. SYNTAX
+--------------------------------------------------------------------------------
+-- Inclusive range:
+SELECT column1, column2
+FROM table_name
+WHERE column_name BETWEEN lower_value AND upper_value;
+
+-- Negated range (outside the boundary):
+SELECT column1, column2
+FROM table_name
+WHERE column_name NOT BETWEEN lower_value AND upper_value;
+
+
+4. STUDENTS DATABASE EXAMPLES
+--------------------------------------------------------------------------------
+
+Example 1: Numeric Range
+Scenario: Find students whose marks are between 75 and 90 (inclusive).
+Query:
+SELECT name, department, marks
+FROM students
+WHERE marks BETWEEN 75 AND 90;
+
+Expected Result 1:
++-------+------------+-------+
+| name  | department | marks |
++-------+------------+-------+
+| Arun  | CS         |    85 |
+| Rahul | CS         |    76 |
+| Divya | IT         |    88 |
+| Ananya| DS         |    82 |
++-------+------------+-------+
+
+--------------------------------------------------------------------------------
+
+Example 2: Date Range
+Scenario: Find students born between January 1, 2005 and December 31, 2005.
+Query:
+SELECT name, dob
+FROM students
+WHERE dob BETWEEN '2005-01-01' AND '2005-12-31';
+
+Expected Result 2:
++--------+------------+
+| name   | dob        |
++--------+------------+
+| Priya  | 2005-07-22 |
+| Vikram | 2005-12-12 |
++--------+------------+
+
+--------------------------------------------------------------------------------
+
+Example 3: NOT BETWEEN
+Scenario: Find students whose marks are strictly outside the 70 to 90 range.
+Query:
+SELECT name, marks
+FROM students
+WHERE marks NOT BETWEEN 70 AND 90;
+
+Expected Result 3:
++---------+-------+
+| name    | marks |
++---------+-------+
+| Priya   |    92 |
+| Karthik |    67 |
+| Sneha   |    95 |
+| Vikram  |    58 |
++---------+-------+
+
+
+5. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------------------------------------
+- `BETWEEN` is strictly inclusive of both endpoints:
+  `marks BETWEEN 75 AND 90` means `marks >= 75 AND marks <= 90`.
+- The lower value MUST always be written first:
+  `BETWEEN 75 AND 90` is valid; `BETWEEN 90 AND 75` returns 0 rows!
+- `NOT BETWEEN` excludes the range and the endpoints.
+- If column value is NULL, `BETWEEN` evaluates to UNKNOWN and row is excluded.
